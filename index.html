@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyonnax Rugby – École de Rugby · Espace Éducateurs</title>
+<style>
+:root{--red:#c8102e;--red-d:#9b0c23;--black:#141414;--ink:#1f2328;--muted:#6b7280;--bg:#f4f4f5;--card:#fff;--line:#e4e4e7;--r:10px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:var(--black);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{padding:18px 16px 14px;border-bottom:4px solid var(--red)}
+.brand .t1{font-weight:800;font-size:19px;letter-spacing:.3px}
+.brand .t1 span{color:var(--red)}
+.brand .t2{font-size:12px;opacity:.7;margin-top:2px}
+.nav{padding:10px 8px;flex:1;overflow:auto}
+.nav button{display:flex;flex-direction:column;align-items:flex-start;width:100%;background:none;border:0;color:#e5e5e5;text-align:left;padding:9px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;border-left:3px solid transparent}
+.nav button b{font-size:15px}
+.nav button small{font-size:11px;opacity:.6}
+.nav button:hover{background:#262626}
+.nav button.on{background:#2a2a2a;border-left-color:var(--red);color:#fff}
+.nav .sep{height:1px;background:#333;margin:10px 6px}
+.side-foot{padding:12px;border-top:1px solid #2a2a2a;font-size:12px}
+.side-foot label{display:block;opacity:.7;margin-bottom:4px}
+.side-foot select{width:100%;background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:6px}
+.side-foot .row{display:flex;gap:6px;margin-top:8px}
+.side-foot button{flex:1;background:#222;color:#ddd;border:1px solid #444;border-radius:6px;padding:6px;cursor:pointer;font-size:12px}
+.side-foot button:hover{background:#333}
+main{min-width:0}
+.page-h{background:#fff;border-bottom:1px solid var(--line);padding:18px 28px 0}
+.page-h h1{margin:0 0 12px;font-size:24px}
+.page-h h1 span{font-weight:400;color:var(--muted);font-size:16px;margin-left:8px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted);font-weight:600}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--red);border-bottom-color:var(--red)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.subtabs button{background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+.subtabs button.on{background:var(--black);color:#fff;border-color:var(--black)}
+.content{padding:24px 28px 60px;max-width:1400px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{margin:0 0 10px;font-size:16px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{margin:0;font-size:19px}
+.spacer{flex:1}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:#f4f4f5}
+.btn.dark{background:var(--black)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.danger{background:#fff;color:#b91c1c;border:1px solid #fecaca}
+.btn.danger:hover{background:#fef2f2}
+.icon-btn{background:none;border:1px solid transparent;border-radius:6px;cursor:pointer;padding:3px 7px;font-size:14px}
+.icon-btn:hover{background:#f4f4f5;border-color:var(--line)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#f4f4f5;color:#3f3f46;white-space:nowrap}
+.badge.t{color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip.on{background:var(--black);color:#fff;border-color:var(--black)}
+.chip small{opacity:.65}
+label.f{display:block;font-size:13px;font-weight:600;color:#3f3f46;margin-bottom:10px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px}
+input[type=text],input[type=password],input[type=date],input[type=time],input[type=number],input[type=url],input[type=email],input[type=tel],input[type=search],select,textarea{border:1px solid #d4d4d8;border-radius:7px;padding:7px 9px;background:#fff;font-size:14px}
+textarea{resize:vertical;min-height:62px}
+input:focus,select:focus,textarea:focus{outline:2px solid #fca5a5;border-color:var(--red)}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-weight:400}
+.checks label{display:flex;align-items:center;gap:5px;font-size:14px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700;background:#fafafa}
+.empty{padding:30px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:var(--r);background:#fff}
+/* planning */
+.plan-month{margin-bottom:18px}
+.plan-month h3{margin:0 0 6px;font-size:15px;text-transform:capitalize;color:var(--red)}
+.plan-tbl td{padding:5px 6px}
+.plan-tbl input[type=text],.plan-tbl select{width:100%;padding:5px 7px}
+.plan-tbl select.th{border-left:6px solid #d4d4d8}
+.plan-tbl tr.off td{background:#f4f4f5;color:#a1a1aa}
+.plan-tbl tr.off input[type=text],.plan-tbl tr.off select{opacity:.45}
+.cyc{display:inline-block;font-size:11px;font-weight:700;color:#fff;padding:2px 7px;border-radius:5px;margin:1px}
+.dist{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#eee}
+.dist div{height:100%}
+.cycle-card{border-left:6px solid #999;padding:10px 12px}
+/* seance editor */
+.ex{margin-top:16px;padding:0;overflow:hidden}
+.ex-h{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#fafafa;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-h .num{background:var(--red);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none}
+.ex-h .ex-title{flex:1;min-width:180px;font-weight:700}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.toolbar button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:4px}
+.toolbar button.on{background:var(--black);color:#fff;border-color:var(--black)}
+.toolbar .tsep{width:1px;background:var(--line);margin:0 3px}
+canvas.schema{width:100%;height:auto;border-radius:8px;display:block;touch-action:none;cursor:crosshair;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.var-m{border-left:4px solid #16a34a!important}
+.var-p{border-left:4px solid var(--red)!important}
+/* library */
+.scard{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.scard canvas{width:100%;height:auto;display:block;background:#3c8d3a}
+.scard .b{padding:12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.scard h4{margin:0;font-size:15px}
+.scard .acts{display:flex;gap:4px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:#fafafa}
+/* seance detail */
+.sd h2{margin:0 0 4px}
+.sd .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sd .ex-d{border-top:2px solid var(--line);padding-top:12px;margin-top:14px}
+.sd .ex-d h3{margin:0 0 8px;font-size:16px}
+.sd .ex-d img{width:100%;max-width:620px;border-radius:8px;display:block;margin-bottom:10px}
+.sd .blk{margin-bottom:8px}
+.sd .blk b{display:block;font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.4px}
+.pre{white-space:pre-wrap}
+/* docs */
+.doc{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:8px}
+.doc .ic{font-size:24px;line-height:1}
+.doc .dt{flex:1;min-width:0}
+.doc .dt b{display:block}
+.col-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:3px solid var(--black)}
+.col-h h3{margin:0;font-size:17px}
+.col-h.club{border-bottom-color:var(--red)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.cal .dh{background:#fafafa;font-size:12px;font-weight:700;color:var(--muted);text-align:center;padding:6px;border-bottom:1px solid var(--line)}
+.cal .dc{min-height:92px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;cursor:pointer;font-size:12px}
+.cal .dc:nth-child(7n){border-right:0}
+.cal .dc.out{background:#fafafa;color:#bbb}
+.cal .dc.today .dn{background:var(--red);color:#fff;border-radius:50%}
+.cal .dn{display:inline-grid;place-items:center;width:22px;height:22px;font-weight:700}
+.cal .ev{display:block;background:var(--black);color:#fff;border-radius:4px;padding:2px 5px;margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .dc:hover{background:#fff7f7}
+/* pointage */
+.pt{overflow:auto}
+.pt th.rot{font-size:11px;text-transform:none;min-width:70px;text-align:center}
+.pt td.c{text-align:center;padding:3px}
+.pbtn{width:34px;height:28px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:800}
+.pbtn.P{background:#16a34a;color:#fff;border-color:#16a34a}
+.pbtn.A{background:#dc2626;color:#fff;border-color:#dc2626}
+.pbtn.E{background:#f59e0b;color:#fff;border-color:#f59e0b}
+/* tournoi */
+.tcat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tcat-tabs button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:800;text-align:left}
+.tcat-tabs button small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.tcat-tabs button.on{border-color:var(--red);background:#fff5f6}
+.steps{display:flex;gap:0;margin-bottom:16px;flex-wrap:wrap}
+.steps button{border:1px solid var(--line);background:#fff;padding:8px 14px;cursor:pointer;font-weight:600;margin-right:-1px}
+.steps button:first-child{border-radius:8px 0 0 8px}
+.steps button:last-child{border-radius:0 8px 8px 0}
+.steps button.on{background:var(--black);color:#fff;border-color:var(--black)}
+.steps button:disabled{color:#bbb;cursor:not-allowed}
+.poules{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.poule h3{display:flex;align-items:center;gap:8px}
+.poule h3 .badge{margin-left:auto}
+.matchs td{padding:4px 5px;font-size:14px;border-bottom:1px dashed var(--line)}
+.matchs .tm{width:50%}
+.matchs .r{text-align:right}
+.score{width:48px;text-align:center;padding:4px!important;font-weight:800}
+.score.w{background:#dcfce7;border-color:#86efac}
+.stand td,.stand th{padding:4px 6px;font-size:13px;text-align:center}
+.stand td:nth-child(2),.stand th:nth-child(2){text-align:left}
+.stand tr.q td{background:#fff7ed}
+.team-list li{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line)}
+.team-list{list-style:none;padding:0;margin:0;counter-reset:t}
+.team-list li::before{counter-increment:t;content:counter(t);width:24px;height:24px;border-radius:50%;background:#f4f4f5;display:grid;place-items:center;font-size:12px;font-weight:700}
+.team-list li span{flex:1}
+.podium td:first-child{font-weight:800;font-size:16px;width:60px}
+.lvl{font-weight:700}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.kpi .card{flex:1;min-width:140px;padding:12px 14px}
+.kpi b{font-size:22px;display:block}
+.kpi span{font-size:12px;color:var(--muted)}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
+#modal.open{display:flex}
+.mbox{background:#fff;border-radius:12px;width:100%;max-width:620px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox.wide{max-width:980px}
+.mh{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mh h2{margin:0;font-size:18px;flex:1}
+.mh .x{background:none;border:0;font-size:18px;cursor:pointer}
+#mform{padding:16px 18px;max-height:calc(100vh - 220px);overflow:auto}
+.mf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:#fafafa;border-radius:0 0 12px 12px}
+.video{position:relative;padding-top:56.25%}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;background:#000}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--black);color:#fff;padding:10px 18px;border-radius:8px;transition:.25s;z-index:60;font-weight:600}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.err{background:#b91c1c}
+details.cr{background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}
+details.cr summary{padding:10px 12px;cursor:pointer;font-weight:600}
+details.cr .in{padding:0 12px 12px}
+#print{display:none}
+#auth{display:none;min-height:100vh;background:linear-gradient(135deg,#141414 0%,#141414 55%,#c8102e 55%);align-items:center;justify-content:center;padding:20px}
+#auth.on{display:flex}
+#auth .box{background:#fff;border-radius:14px;max-width:400px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#auth h1{margin:0;font-size:22px}#auth h1 span{color:var(--red)}
+#auth form{display:grid;gap:10px;margin-top:16px}
+#auth input{width:100%}
+#auth .lnk{background:none;border:0;color:var(--red);cursor:pointer;font-size:13px;padding:0;text-decoration:underline}
+#auth .msg{font-size:13px;min-height:18px}
+.app.hidden{display:none}
+.who{font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid #2a2a2a}
+.who b{display:block;color:#fff;font-size:13px}
+.sync{font-size:11px;opacity:.8;margin-top:4px}
+#refresh{position:fixed;top:14px;right:18px;z-index:40;display:none}
+#refresh.on{display:block}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}
+ .sidebar{position:static;height:auto}
+ .nav{display:flex;overflow-x:auto;padding:6px}
+ .nav button{width:auto;flex:none;margin-right:4px}
+ .nav button small,.nav .sep{display:none}
+ .side-foot{display:flex;gap:8px;align-items:center}
+ .side-foot label{display:none}
+ .side-foot .row{margin:0}
+ .ex-body,.g2,.g3{grid-template-columns:1fr}
+ .content{padding:16px}
+ .page-h{padding:14px 16px 0}
+ .poules{grid-template-columns:1fr}
+}
+@media print{
+ .sidebar,.tabs,.subtabs,.no-print,.btn,.icon-btn,.steps,.tcat-tabs,#toast{display:none!important}
+ .app{display:block}
+ body{background:#fff}
+ .content{padding:0}
+ .card{break-inside:avoid}
+ body.printing .app,body.printing #modal{display:none!important}
+ body.printing #print{display:block}
+ #print{font-size:12px}
+ #print table td,#print table th{padding:4px 6px}
+ .sd .ex-d{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="auth"></div>
+<button id="refresh" class="btn dark" onclick="render()">🔄 Nouvelles modifications — actualiser</button>
+<div class="app hidden">
+ <aside class="sidebar">
+  <div class="brand"><div class="t1">OYONNAX <span>RUGBY</span></div><div class="t2">École de Rugby · Espace éducateurs</div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-foot">
+   <label>Saison</label>
+   <select id="season" onchange="U.season=+this.value;render()"></select>
+   <div id="who" class="who"></div>
+   <input type="file" id="imp" accept=".json" hidden onchange="importData(this)">
+  </div>
+ </aside>
+ <main id="main"></main>
+</div>
+<div id="modal"></div>
+<div id="toast"></div>
+<div id="print"></div>
+
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script>
+/* ================== Constantes ================== */
+const SECTORS=['Baby','M6','M8','M10','M12','M14'];
+const ALL_SECTORS=[...SECTORS,'Bureau'];
+const T_CATS=['M6','M8','M10','M12','M14'];
+const SECTOR_LABEL={Baby:'Baby rugby · 3-5 ans',M6:'Moins de 6 ans',M8:'Moins de 8 ans',M10:'Moins de 10 ans',M12:'Moins de 12 ans',M14:'Moins de 14 ans',Bureau:'Pilotage de l’école'};
+const THEMES=[
+ {k:'Attitude au contact',c:'#c8102e'},{k:'Plaquage',c:'#7c2d12'},{k:'Manipulation/Passe',c:'#2563eb'},{k:'Lecture de jeu',c:'#7c3aed'},
+ {k:'Défense collective',c:'#0f766e'},{k:'Motricité',c:'#d97706'},{k:'Jeu au duel',c:'#be185d'},{k:'Préparation physique',c:'#15803d'}];
+const themeColor=k=>(THEMES.find(t=>t.k===k)||{c:'#a1a1aa'}).c;
+const DIPLOMES=['Aucun / en cours','Animateur École de Rugby','Initiateur','Éducateur fédéral','Brevet fédéral','CQP','BPJEPS','DEJEPS','DESJEPS','Autre'];
+const ROLES=['Responsable de catégorie','Éducateur','Éducateur stagiaire','Aide / parent accompagnateur'];
+const ENT_TYPES=['Entretien initial','Mi-saison','Fin de saison','Suivi ponctuel','Visite terrain'];
+const SUP_TYPES=['Vidéo','Document PDF','Présentation','Fiche pédagogique','Lien web','Autre'];
+const DUREE_DEF={M6:8,M8:10,M10:12,M12:12,M14:14};
+const LEVEL_NAMES=['Or','Argent','Bronze','Plateau 4','Plateau 5','Plateau 6','Plateau 7','Plateau 8'];
+const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+
+/* ================== Utilitaires ================== */
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseISO=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>iso(new Date());
+const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-');return`${d}/${m}/${y}`};
+const fdl=s=>s?parseISO(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+const addMin=(hhmm,min)=>{const[h,m]=(hhmm||'09:00').split(':').map(Number);const t=h*60+m+min;return`${pad(Math.floor(t/60)%24)}:${pad(t%60)}`};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const defaultSeason=()=>{const d=new Date();return d.getMonth()>=6?d.getFullYear():d.getFullYear()-1};
+const catMatch=(cats,sector)=>!cats||!cats.length||cats.includes('Toutes')||cats.includes(sector);
+function toast(msg,err){const t=document.getElementById('toast');t.textContent=msg;t.className='show'+(err?' err':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='',2600)}
+async function uploadFile(file){if(file.size>50e6)throw new Error('fichier trop volumineux (50 Mo max). Utilisez plutôt un lien (YouTube, Drive…)');toast('Envoi du fichier…');
+ const path=`${uid()}/${file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.\-]+/g,'_')}`;
+ const {error}=await sb.storage.from('fichiers').upload(path,file,{contentType:file.type||'application/octet-stream'});if(error)throw error;
+ return{name:file.name,type:file.type,size:file.size,path}}
+async function fileURL(f){if(f.data){const b=await (await fetch(f.data)).blob();return URL.createObjectURL(b)}const {data,error}=await sb.storage.from('fichiers').createSignedUrl(f.path,3600);if(error)throw error;return data.signedUrl}
+function removeFile(f){if(f&&f.path)sb.storage.from('fichiers').remove([f.path]).catch(()=>{})}
+function fileIcon(d){const t=(d.file&&d.file.type)||'';const n=((d.file&&d.file.name)||d.url||'').toLowerCase();if(d.type==='Vidéo'||t.startsWith('video')||/youtu|vimeo|\.mp4|\.mov/.test(n))return'🎬';if(t.includes('pdf')||n.endsWith('.pdf'))return'📕';if(t.startsWith('image'))return'🖼';if(/\.(ppt|pptx|key)$/.test(n))return'📊';if(/\.(doc|docx|odt)$/.test(n))return'📝';if(/\.(xls|xlsx|ods|csv)$/.test(n))return'📈';if(d.url&&!d.file)return'🔗';return'📄'}
+async function openFile(file){const w=window.open('','_blank');try{const u=await fileURL(file);if(w)w.location.href=u;else location.href=u}catch(e){if(w)w.close();toast('Impossible d’ouvrir le fichier : '+e.message,true)}}
+function ytEmbed(url){const m=(url||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);if(m)return'https://www.youtube.com/embed/'+m[1];const v=(url||'').match(/vimeo\.com\/(\d+)/);if(v)return'https://player.vimeo.com/video/'+v[1];return null}
+
+/* ================== Données partagées (Supabase) ================== */
+const DEF=()=>({version:1,plans:{},seances:[],docs:[],formation:{sessions:[],comptesRendus:[],supports:[],educateurs:[],pointage:{},entretiens:[]},tournois:[]});
+let S=DEF(),sb=null,ME=null;
+const shadow=new Map();let syncTimer=null,syncing=false,syncAgain=false,remoteDirty=false;
+const FCOLL={session:'sessions',cr:'comptesRendus',support:'supports',educateur:'educateurs',entretien:'entretiens'};
+function toRecords(st){const r=new Map();const put=(coll,id,data)=>r.set(coll+':'+id,{coll,data});
+ st.seances.forEach(x=>put('seance',x.id,x));Object.entries(st.plans).forEach(([k,v])=>put('plan',k,v));st.docs.forEach(x=>put('doc',x.id,x));
+ Object.entries(FCOLL).forEach(([c,k])=>st.formation[k].forEach(x=>put(c,x.id,x)));Object.entries(st.formation.pointage).forEach(([k,v])=>put('pointage',k,v));
+ st.tournois.forEach(t=>{const{cats,...meta}=t;put('tournoi',t.id,meta);Object.entries(cats||{}).forEach(([k,c])=>put('tcat',t.id+'|'+k,c))});return r}
+function fromRecords(recs){const st=DEF(),tc=[];
+ recs.forEach(({coll,data},key)=>{const k=key.slice(coll.length+1);
+  if(coll==='seance')st.seances.push(data);else if(coll==='plan')st.plans[k]=data;else if(coll==='doc')st.docs.push(data);
+  else if(FCOLL[coll])st.formation[FCOLL[coll]].push(data);else if(coll==='pointage')st.formation.pointage[k]=data;
+  else if(coll==='tournoi')st.tournois.push({...data,cats:{}});else if(coll==='tcat')tc.push([k,data])});
+ tc.forEach(([k,c])=>{const i=k.lastIndexOf('|');const t=st.tournois.find(x=>x.id===k.slice(0,i));if(t)t.cats[k.slice(i+1)]=c});
+ const byNew=(a,b)=>(b.createdAt||0)-(a.createdAt||0);st.seances.sort(byNew);st.docs.sort(byNew);st.formation.supports.sort(byNew);st.tournois.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ return st}
+function setSync(t,err){const e=document.getElementById('sync');if(e){e.textContent=t;e.style.color=err?'#fca5a5':''}}
+function save(){clearTimeout(syncTimer);setSync('⟳ Enregistrement…');syncTimer=setTimeout(()=>{syncTimer=null;sync()},400)}
+async function sync(){if(!sb)return;if(syncing){syncAgain=true;return}syncing=true;
+ try{const cur=toRecords(S),ups=[],dels=[];
+  cur.forEach((r,k)=>{const j=JSON.stringify(r.data);if(shadow.get(k)!==j)ups.push({row:{id:k,coll:r.coll,data:r.data,updated_at:new Date().toISOString(),updated_by:ME.id},j})});
+  shadow.forEach((_,k)=>{if(!cur.has(k))dels.push(k)});
+  for(let i=0;i<ups.length;i+=200){const part=ups.slice(i,i+200);const {error}=await sb.from('items').upsert(part.map(u=>u.row));if(error)throw error;part.forEach(u=>shadow.set(u.row.id,u.j))}
+  if(dels.length){const {error}=await sb.from('items').delete().in('id',dels);if(error)throw error;dels.forEach(k=>shadow.delete(k))}
+  setSync('● Enregistré')}
+ catch(e){console.error(e);setSync('⚠ Non enregistré',true);toast('Enregistrement impossible : '+(e.message||e)+'. Vérifiez la connexion.',true);setTimeout(save,8000)}
+ finally{syncing=false;if(syncAgain){syncAgain=false;sync()}}}
+window.addEventListener('beforeunload',e=>{if(syncTimer||syncing){sync();e.preventDefault();e.returnValue=''}});
+async function loadAll(){const rows=[];for(let from=0;;from+=1000){const {data,error}=await sb.from('items').select('id,coll,data').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
+ const recs=new Map();shadow.clear();rows.forEach(r=>{recs.set(r.id,{coll:r.coll,data:r.data});shadow.set(r.id,JSON.stringify(r.data))});S=fromRecords(recs)}
+function applyRemote(key,rec){const local=toRecords(S);const lj=local.has(key)?JSON.stringify(local.get(key).data):undefined;
+ if(lj===shadow.get(key)){if(rec)local.set(key,rec);else local.delete(key)}
+ if(rec)shadow.set(key,JSON.stringify(rec.data));else shadow.delete(key);
+ S=fromRecords(local);softRender()}
+const isEditing=()=>{const a=document.activeElement;return document.getElementById('modal').classList.contains('open')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||(U.tab==='seance'&&draft&&U.sector!=='Bureau')};
+let softT;function softRender(){clearTimeout(softT);softT=setTimeout(()=>{if(isEditing()){remoteDirty=true;document.getElementById('refresh').classList.add('on')}else render()},250)}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(remoteDirty&&!isEditing())render()},300));
+function subscribe(){sb.channel('items-live').on('postgres_changes',{event:'*',schema:'public',table:'items'},p=>{if(p.eventType==='DELETE'){if(p.old&&p.old.id)applyRemote(p.old.id,null)}else applyRemote(p.new.id,{coll:p.new.coll,data:p.new.data})}).subscribe()}
+function exportData(){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`oyonnax-ecole-rugby-sauvegarde-${today()}.json`;a.click();toast('Sauvegarde téléchargée')}
+function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.seances||!d.formation)throw new Error('format');
+ if(!confirm('Importer ces données dans la plateforme partagée ? Les éléments existants sont conservés ; ceux de la sauvegarde sont ajoutés ou remplacés.'))return;
+ const cur=toRecords(S);toRecords(Object.assign(DEF(),d,{formation:Object.assign(DEF().formation,d.formation)})).forEach((v,k)=>cur.set(k,v));S=fromRecords(cur);save();render();toast('Données importées')}catch(e){toast('Fichier de sauvegarde invalide',true)}inp.value=''};r.readAsText(f)}
+
+/* ================== État de navigation ================== */
+const U={sector:'M8',tab:'plan',season:defaultSeason(),libTheme:'all',libSearch:'',libAll:false,docSearch:'',docCat:'all',bTab:'formation',fTab:'calendrier',calMonth:today().slice(0,7),tId:null,tCat:'general',tStep:'equipes',entEdu:'all',pointCat:'all'};
+let draft=null;const editors={};let hooks=[];
+const afterRender=f=>hooks.push(f);
+function go(s){U.sector=s;render();window.scrollTo(0,0)}
+function setTab(t){U.tab=t;render()}
+
+/* ================== Modale ================== */
+function modal(title,body,onSave,opts={}){
+ const m=document.getElementById('modal');
+ m.innerHTML=`<div class="mbox ${opts.wide?'wide':''}"><div class="mh"><h2>${title}</h2><button class="x" onclick="closeModal()">✕</button></div>
+ <form id="mform" onsubmit="return false">${body}</form>
+ <div class="mf">${opts.extra||''}<div class="spacer"></div><button class="btn ghost" onclick="closeModal()">${onSave?'Annuler':'Fermer'}</button>${onSave?`<button class="btn" id="msave">${opts.saveLabel||'Enregistrer'}</button>`:''}</div></div>`;
+ m.classList.add('open');
+ if(onSave)document.getElementById('msave').onclick=async()=>{const f=document.getElementById('mform');if(!f.reportValidity())return;try{const r=await onSave(formData(f),f);if(r!==false){closeModal();save();render()}}catch(e){toast('Erreur : '+e.message,true)}};
+ const first=m.querySelector('#mform input:not([type=checkbox]),#mform textarea');if(first&&onSave)setTimeout(()=>first.focus(),30);
+}
+function closeModal(){const m=document.getElementById('modal');m.classList.remove('open');m.innerHTML=''}
+function formData(f){const o={};for(const el of f.elements){if(!el.name)continue;if(el.type==='checkbox'){if(el.name.endsWith('[]')){const k=el.name.slice(0,-2);o[k]=o[k]||[];if(el.checked)o[k].push(el.value)}else o[el.name]=el.checked}else if(el.type==='file')o[el.name]=el.files[0]||null;else o[el.name]=el.value}return o}
+const fIn=(label,name,val='',type='text',attrs='')=>`<label class="f">${label}<input type="${type}" name="${name}" value="${esc(val)}" ${attrs}></label>`;
+const fTa=(label,name,val='',attrs='')=>`<label class="f">${label}<textarea name="${name}" ${attrs}>${esc(val)}</textarea></label>`;
+const fSel=(label,name,opts,val='',attrs='')=>`<label class="f">${label}<select name="${name}" ${attrs}>${opts.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`}).join('')}</select></label>`;
+const fCats=(label,sel=[],withAll=true,list=SECTORS)=>`<label class="f">${label}<div class="checks">${(withAll?['Toutes',...list]:list).map(c=>`<label><input type="checkbox" name="cats[]" value="${c}" ${sel.includes(c)?'checked':''}> ${c}</label>`).join('')}</div></label>`;
+
+function printHTML(html){const p=document.getElementById('print');p.innerHTML=`<div style="border-bottom:3px solid #c8102e;margin-bottom:12px;padding-bottom:6px;font-weight:800">OYONNAX RUGBY · École de Rugby</div>`+html;document.body.classList.add('printing');setTimeout(()=>{window.print();document.body.classList.remove('printing');p.innerHTML=''},350)}
+
+/* ================== Rendu principal ================== */
+function render(){
+ remoteDirty=false;document.getElementById('refresh').classList.remove('on');
+ document.getElementById('nav').innerHTML=ALL_SECTORS.filter(s=>s!=='Bureau'||isBureau()).map(s=>`${s==='Bureau'?'<div class="sep"></div>':''}<button class="${U.sector===s?'on':''}" onclick="go('${s}')"><b>${s==='Bureau'?'🗂 Bureau':'🏉 '+s}</b><small>${SECTOR_LABEL[s]}</small></button>`).join('');
+ const w=document.getElementById('who');if(ME&&!w.dataset.me){w.dataset.me=1;w.innerHTML=`<b>${esc(ME.nom||ME.email)}</b>${ROLE_LABEL[ME.role]}<div class="sync" id="sync">● Enregistré</div><div class="row"><button onclick="logout()">Déconnexion</button>${isBureau()?`<button onclick="exportData()" title="Télécharger une sauvegarde complète">⬇ Sauvegarde</button><button onclick="document.getElementById('imp').click()" title="Importer une sauvegarde">⬆ Importer</button>`:''}</div>`}
+ const sel=document.getElementById('season');sel.innerHTML=[0,1,2,3,4,5,6].map(i=>{const y=defaultSeason()-2+i;return`<option value="${y}" ${y===U.season?'selected':''}>${y}-${y+1}</option>`}).join('');
+ document.getElementById('main').innerHTML=U.sector==='Bureau'?viewBureau():viewSector();
+ const h=hooks;hooks=[];h.forEach(f=>f());
+}
+const TABS=[['plan','📅 Planification'],['seance','✏️ Créer une séance'],['biblio','📚 Bibliothèque'],['docs','📄 Documents officiels'],['formation','🎓 Formation interne']];
+function viewSector(){
+ const v={plan:viewPlan,seance:viewSeance,biblio:viewBiblio,docs:()=>viewDocs(false),formation:viewFormReader}[U.tab]||viewPlan;
+ return`<header class="page-h"><h1>${U.sector==='Baby'?'Baby rugby':U.sector}<span>${SECTOR_LABEL[U.sector]}</span></h1>
+ <nav class="tabs">${TABS.map(([k,l])=>`<button class="${U.tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join('')}</nav></header>
+ <section class="content">${v()}</section>`}
+
+/* ================== PLANIFICATION ================== */
+function planOf(){const k=U.sector+'|'+U.season;return S.plans[k]||(S.plans[k]={cycles:[],weeks:{}})}
+function seasonWeeks(y){const d=new Date(y,8,1);d.setDate(d.getDate()-((d.getDay()+6)%7));const end=new Date(y+1,5,30);const w=[];while(d<=end){w.push(iso(d));d.setDate(d.getDate()+7)}return w}
+function weekCycles(p,w){const s=parseISO(w),e=new Date(s);e.setDate(e.getDate()+6);return p.cycles.filter(c=>c.debut&&c.fin&&parseISO(c.debut)<=e&&parseISO(c.fin)>=s)}
+function distHTML(p){
+ const cnt={};let tot=0,off=0;Object.values(p.weeks).forEach(w=>{if(w.off){off++;return}if(w.theme){cnt[w.theme]=(cnt[w.theme]||0)+1;tot++}});
+ if(!tot)return`<span class="muted small">Renseignez un thème par semaine pour voir la répartition de la saison.</span>`;
+ return`<div class="dist">${THEMES.filter(t=>cnt[t.k]).map(t=>`<div title="${t.k} : ${cnt[t.k]} sem." style="width:${cnt[t.k]/tot*100}%;background:${t.c}"></div>`).join('')}</div>
+ <div class="chips" style="margin-top:8px">${THEMES.filter(t=>cnt[t.k]).map(t=>`<span class="small"><span class="cyc" style="background:${t.c}">${cnt[t.k]}</span> ${t.k}</span>`).join('')}<span class="small muted">· ${tot} semaines planifiées${off?` · ${off} sans entraînement`:''}</span></div>`}
+function viewPlan(){
+ const p=planOf(),weeks=seasonWeeks(U.season),sea=S.seances.filter(x=>x.sector===U.sector);
+ const groups=[];weeks.forEach(w=>{const th=parseISO(w);th.setDate(th.getDate()+3);let k=th.getFullYear()*12+th.getMonth();if(th.getMonth()===7)k++;let g=groups.find(g=>g.k===k);if(!g)groups.push(g={k,label:MONTHS[k%12]+' '+Math.floor(k/12),weeks:[]});g.weeks.push(w)});
+ const cycles=[...p.cycles].sort((a,b)=>(a.debut||'').localeCompare(b.debut||''));
+ return`<div class="bar"><h2>Planification annuelle ${U.season}-${U.season+1}</h2><div class="spacer"></div>
+  <button class="btn ghost no-print" onclick="window.print()">🖨 Imprimer</button><button class="btn no-print" onclick="cycleForm()">+ Nouveau cycle</button></div>
+ <div class="grid g2" style="margin-bottom:18px">
+  <div class="card"><h3>Cycles de la saison</h3>${cycles.length?cycles.map(c=>`<div class="cycle-card card" style="border-left-color:${c.couleur||'#999'};margin-bottom:8px"><div style="display:flex;gap:8px;align-items:center"><b style="flex:1">${esc(c.titre)}</b><span class="small muted">${fd(c.debut)} → ${fd(c.fin)}</span><button class="icon-btn no-print" onclick="cycleForm('${c.id}')">✏️</button><button class="icon-btn no-print" onclick="delCycle('${c.id}')">🗑</button></div>${c.theme?`<span class="badge t" style="background:${themeColor(c.theme)}">${esc(c.theme)}</span>`:''}${c.objectifs?`<div class="small pre" style="margin-top:4px">${nl(c.objectifs)}</div>`:''}</div>`).join(''):`<p class="muted small">Découpez la saison en cycles (ex. : « Cycle 1 – Accueil & motricité », septembre → Toussaint).</p>`}</div>
+  <div class="card"><h3>Répartition des thèmes</h3><div id="plan-dist">${distHTML(p)}</div>
+   <p class="small muted" style="margin-bottom:0">Pour chaque semaine : choisissez le thème dominant, écrivez l’objectif et reliez une séance de la bibliothèque. Cochez « Off » pour les vacances / semaines sans entraînement.</p></div>
+ </div>
+ ${groups.map(g=>`<div class="plan-month card"><h3>${g.label}</h3><table class="plan-tbl"><thead><tr><th style="width:120px">Semaine</th><th style="width:150px">Cycle</th><th style="width:190px">Thème</th><th>Objectif de la semaine</th><th style="width:220px">Séance liée</th><th style="width:44px">Off</th></tr></thead><tbody>
+  ${g.weeks.map(w=>{const d=p.weeks[w]||{};return`<tr class="${d.off?'off':''}" id="wk-${w}"><td>Sem. du <b>${fd(w).slice(0,5)}</b></td>
+  <td>${weekCycles(p,w).map(c=>`<span class="cyc" style="background:${c.couleur||'#777'}">${esc(c.titre)}</span>`).join('')}</td>
+  <td><select class="th" style="border-left-color:${themeColor(d.theme)}" onchange="planSet('${w}','theme',this.value,this)"><option value="">—</option>${THEMES.map(t=>`<option ${d.theme===t.k?'selected':''}>${t.k}</option>`).join('')}</select></td>
+  <td><input type="text" value="${esc(d.objectif)}" placeholder="Objectif…" onchange="planSet('${w}','objectif',this.value)"></td>
+  <td><div style="display:flex;gap:4px"><select onchange="planSet('${w}','seance',this.value)"><option value="">—</option>${sea.map(s=>`<option value="${s.id}" ${d.seance===s.id?'selected':''}>${esc(s.titre)}</option>`).join('')}</select>${d.seance&&S.seances.find(s=>s.id===d.seance)?`<button class="icon-btn no-print" title="Voir" onclick="viewSeanceModal('${d.seance}')">👁</button>`:''}</div></td>
+  <td style="text-align:center"><input type="checkbox" ${d.off?'checked':''} onchange="planSet('${w}','off',this.checked)"></td></tr>`}).join('')}
+ </tbody></table></div>`).join('')}`}
+function planSet(w,f,v,el){const p=planOf();p.weeks[w]=p.weeks[w]||{};p.weeks[w][f]=v;save();
+ if(f==='theme'&&el)el.style.borderLeftColor=themeColor(v);
+ if(f==='off')document.getElementById('wk-'+w).classList.toggle('off',v);
+ if(f==='seance')render();else document.getElementById('plan-dist').innerHTML=distHTML(p)}
+function cycleForm(id){const p=planOf();const c=id?p.cycles.find(x=>x.id===id):{couleur:'#c8102e',debut:`${U.season}-09-01`,fin:`${U.season}-10-17`};
+ modal(id?'Modifier le cycle':'Nouveau cycle',`${fIn('Titre du cycle','titre',c.titre,'text','required placeholder="Cycle 1 – Découverte du contact"')}
+ <div class="grid g3">${fIn('Début','debut',c.debut,'date','required')}${fIn('Fin','fin',c.fin,'date','required')}${fIn('Couleur','couleur',c.couleur,'color','style="height:36px;padding:2px"')}</div>
+ ${fSel('Thème principal','theme',[['','—'],...THEMES.map(t=>t.k)],c.theme)}${fTa('Objectifs du cycle','objectifs',c.objectifs,'rows=4')}`,
+ d=>{if(d.fin<d.debut){toast('La fin doit être après le début',true);return false}if(id)Object.assign(c,d);else p.cycles.push({id:uid(),...d})})}
+function delCycle(id){if(!confirm('Supprimer ce cycle ?'))return;const p=planOf();p.cycles=p.cycles.filter(c=>c.id!==id);save();render()}
+
+/* ================== SCHÉMA (terrain) ================== */
+const TOOLS=[['move','✋','Déplacer'],['att','<i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#c8102e"></i>','Attaquant'],['def','<i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#1d4ed8"></i>','Défenseur'],['educ','<i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#16a34a"></i>','Éducateur'],['ball','🏉','Ballon'],['cone','🔺','Plot'],['run','➝','Course'],['pass','⇢','Passe'],['kick','⤴','Jeu au pied'],['zone','▭','Zone'],['text','T','Texte'],['erase','🧽','Gomme']];
+function drawArrow(ctx,x1,y1,x2,y2,col,dash,W){ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=W*0.0045;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);const a=Math.atan2(y2-y1,x2-x1),s=W*0.02;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-s*Math.cos(a-0.4),y2-s*Math.sin(a-0.4));ctx.lineTo(x2-s*Math.cos(a+0.4),y2-s*Math.sin(a+0.4));ctx.closePath();ctx.fill();ctx.restore()}
+function drawItem(ctx,W,H,it){
+ const R=W*0.017;ctx.save();
+ if(['att','def','educ'].includes(it.t)){const x=it.x*W,y=it.y*H;ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fillStyle={att:'#c8102e',def:'#1d4ed8',educ:'#16a34a'}[it.t];ctx.fill();ctx.lineWidth=W*0.003;ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#fff';ctx.font=`bold ${R*1.05}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.t==='educ'?'E':(it.n||''),x,y+1)}
+ else if(it.t==='ball'){const x=it.x*W,y=it.y*H;ctx.translate(x,y);ctx.rotate(-0.5);ctx.beginPath();ctx.ellipse(0,0,R*0.95,R*0.6,0,0,Math.PI*2);ctx.fillStyle='#f5f0e6';ctx.fill();ctx.lineWidth=W*0.0025;ctx.strokeStyle='#5b3a1a';ctx.stroke();ctx.beginPath();ctx.moveTo(-R*0.5,0);ctx.lineTo(R*0.5,0);ctx.stroke()}
+ else if(it.t==='cone'){const x=it.x*W,y=it.y*H,s=R*0.85;ctx.beginPath();ctx.moveTo(x,y-s);ctx.lineTo(x+s*0.9,y+s*0.7);ctx.lineTo(x-s*0.9,y+s*0.7);ctx.closePath();ctx.fillStyle='#f97316';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=W*0.002;ctx.stroke()}
+ else if(it.t==='run')drawArrow(ctx,it.x1*W,it.y1*H,it.x2*W,it.y2*H,'#ffffff',null,W);
+ else if(it.t==='pass')drawArrow(ctx,it.x1*W,it.y1*H,it.x2*W,it.y2*H,'#ffd60a',[W*0.012,W*0.008],W);
+ else if(it.t==='kick'){ctx.strokeStyle='#fb923c';ctx.lineWidth=W*0.0045;ctx.setLineDash([W*0.004,W*0.007]);const x1=it.x1*W,y1=it.y1*H,x2=it.x2*W,y2=it.y2*H,mx=(x1+x2)/2,my=(y1+y2)/2-Math.hypot(x2-x1,y2-y1)*0.3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();ctx.setLineDash([]);drawArrow(ctx,mx+(x2-mx)*0.9,my+(y2-my)*0.9,x2,y2,'#fb923c',null,W)}
+ else if(it.t==='zone'){const x=Math.min(it.x1,it.x2)*W,y=Math.min(it.y1,it.y2)*H,w=Math.abs(it.x2-it.x1)*W,h=Math.abs(it.y2-it.y1)*H;ctx.fillStyle='rgba(255,235,59,.22)';ctx.fillRect(x,y,w,h);ctx.setLineDash([W*0.01,W*0.006]);ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=W*0.003;ctx.strokeRect(x,y,w,h)}
+ else if(it.t==='text'){ctx.font=`bold ${W*0.024}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=W*0.006;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.strokeText(it.s,it.x*W,it.y*H);ctx.fillStyle='#fff';ctx.fillText(it.s,it.x*W,it.y*H)}
+ ctx.restore()}
+function drawSchema(ctx,W,H,items,temp){
+ ctx.clearRect(0,0,W,H);const n=12;for(let i=0;i<n;i++){ctx.fillStyle=i%2?'#3c8d3a':'#45993f';ctx.fillRect(i*W/n,0,W/n+1,H)}
+ const mx=W*0.03,my=H*0.05,ig=W*0.07;ctx.fillStyle='rgba(0,0,0,.13)';ctx.fillRect(mx,my,ig,H-2*my);ctx.fillRect(W-mx-ig,my,ig,H-2*my);
+ ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=W*0.004;ctx.strokeRect(mx,my,W-2*mx,H-2*my);
+ ctx.beginPath();ctx.moveTo(mx+ig,my);ctx.lineTo(mx+ig,H-my);ctx.moveTo(W-mx-ig,my);ctx.lineTo(W-mx-ig,H-my);ctx.stroke();
+ ctx.setLineDash([W*0.012,W*0.01]);ctx.beginPath();ctx.moveTo(W/2,my);ctx.lineTo(W/2,H-my);ctx.stroke();ctx.setLineDash([]);
+ const all=(items||[]).concat(temp?[temp]:[]);all.filter(i=>i.t==='zone').forEach(i=>drawItem(ctx,W,H,i));all.filter(i=>i.t!=='zone').forEach(i=>drawItem(ctx,W,H,i))}
+function schemaImg(items,W=900,H=560){const c=document.createElement('canvas');c.width=W;c.height=H;drawSchema(c.getContext('2d'),W,H,items);return c.toDataURL('image/png')}
+class SchemaEditor{
+ constructor(c,items){this.c=c;this.items=items;this.tool='att';this.hist=[];this.ctx=c.getContext('2d');c.width=900;c.height=560;
+  c.addEventListener('pointerdown',e=>this.down(e));c.addEventListener('pointermove',e=>this.move(e));c.addEventListener('pointerup',e=>this.up(e));c.addEventListener('pointercancel',()=>{this.temp=null;this.drag=null;this.draw()});this.draw()}
+ pos(e){const r=this.c.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}}
+ snap(){this.hist.push(JSON.stringify(this.items));if(this.hist.length>60)this.hist.shift()}
+ draw(){drawSchema(this.ctx,this.c.width,this.c.height,this.items,this.temp)}
+ hit(p){const W=this.c.width,H=this.c.height,px=p.x*W,py=p.y*H;
+  for(let i=this.items.length-1;i>=0;i--){const it=this.items[i];if(it.t==='zone')continue;
+   if(it.t==='text'){if(Math.abs(it.x*W-px)<W*0.07&&Math.abs(it.y*H-py)<W*0.02)return it}
+   else if('x' in it){if(Math.hypot(it.x*W-px,it.y*H-py)<W*0.026)return it}
+   else{const x1=it.x1*W,y1=it.y1*H,x2=it.x2*W,y2=it.y2*H,L=(x2-x1)**2+(y2-y1)**2;let t=L?((px-x1)*(x2-x1)+(py-y1)*(y2-y1))/L:0;t=Math.max(0,Math.min(1,t));if(Math.hypot(px-(x1+t*(x2-x1)),py-(y1+t*(y2-y1)))<W*0.014)return it}}
+  for(let i=this.items.length-1;i>=0;i--){const it=this.items[i];if(it.t==='zone'&&p.x>=Math.min(it.x1,it.x2)&&p.x<=Math.max(it.x1,it.x2)&&p.y>=Math.min(it.y1,it.y2)&&p.y<=Math.max(it.y1,it.y2))return it}
+  return null}
+ down(e){e.preventDefault();const p=this.pos(e),t=this.tool;
+  if(['att','def','educ','ball','cone'].includes(t)){this.snap();const it={t,x:p.x,y:p.y};if(t==='att'||t==='def')it.n=this.items.filter(i=>i.t===t).length+1;this.items.push(it);this.draw()}
+  else if(t==='text'){const s=prompt('Texte à afficher sur le schéma :');if(s){this.snap();this.items.push({t,x:p.x,y:p.y,s})}this.draw()}
+  else if(['run','pass','kick','zone'].includes(t)){this.temp={t,x1:p.x,y1:p.y,x2:p.x,y2:p.y};this.c.setPointerCapture(e.pointerId)}
+  else if(t==='move'){const h=this.hit(p);if(h){this.snap();this.drag={it:h,last:p};this.c.setPointerCapture(e.pointerId)}}
+  else if(t==='erase'){const h=this.hit(p);if(h){this.snap();this.items.splice(this.items.indexOf(h),1);this.draw()}}}
+ move(e){if(!this.temp&&!this.drag)return;const p=this.pos(e);
+  if(this.temp){this.temp.x2=p.x;this.temp.y2=p.y}
+  else{const dx=p.x-this.drag.last.x,dy=p.y-this.drag.last.y,it=this.drag.it;['x','x1','x2'].forEach(k=>{if(k in it)it[k]+=dx});['y','y1','y2'].forEach(k=>{if(k in it)it[k]+=dy});this.drag.last=p}
+  this.draw()}
+ up(){if(this.temp){const t=this.temp;if(Math.hypot(t.x2-t.x1,t.y2-t.y1)>0.02){this.snap();this.items.push(t)}this.temp=null}this.drag=null;this.draw()}
+ undo(){if(!this.hist.length)return;this.items.splice(0,this.items.length,...JSON.parse(this.hist.pop()));this.draw()}
+ clear(){if(!this.items.length||!confirm('Effacer tout le schéma ?'))return;this.snap();this.items.splice(0);this.draw()}}
+function setTool(i,t){editors[i].tool=t;document.querySelectorAll(`#tb-${i} button[data-t]`).forEach(b=>b.classList.toggle('on',b.dataset.t===t));editors[i].c.style.cursor=t==='move'?'grab':t==='erase'?'not-allowed':'crosshair'}
+
+/* ================== CRÉATION DE SÉANCE ================== */
+const newEx=(t='Situation')=>({id:uid(),titre:t,duree:10,schema:[],organisation:'',consignes:'',simplifier:'',complexifier:'',criteres:''});
+function newSeance(){draft={id:null,sector:U.sector,titre:'',date:today(),duree:60,theme:'',effectif:'',objectif:'',materiel:'',educateurs:'',bilan:'',exercices:[newEx('Échauffement'),newEx('Situation 1'),newEx('Jeu / Match à thème')]};render()}
+function D(el){const v=el.type==='number'?Number(el.value):el.value;if(el.dataset.ex!==undefined)draft.exercices[+el.dataset.ex][el.dataset.f]=v;else{draft[el.dataset.f]=v;if(el.dataset.f==='theme')el.style.borderLeftColor=themeColor(v)}}
+function exAct(i,a){const E=draft.exercices;if(a==='up'&&i>0)[E[i-1],E[i]]=[E[i],E[i-1]];else if(a==='down'&&i<E.length-1)[E[i+1],E[i]]=[E[i],E[i+1]];else if(a==='del'){if(!confirm('Supprimer cet exercice ?'))return;E.splice(i,1)}else if(a==='dup')E.splice(i+1,0,{...clone(E[i]),id:uid(),titre:E[i].titre+' (variante)'});render()}
+function addEx(){draft.exercices.push(newEx('Situation '+(draft.exercices.length)));render();setTimeout(()=>{const l=document.querySelectorAll('.ex');l[l.length-1]?.scrollIntoView({behavior:'smooth'})},50)}
+function viewSeance(){
+ if(!draft||draft.sector!==U.sector){
+  const list=S.seances.filter(s=>s.sector===U.sector).slice(0,8);
+  return`<div class="bar"><h2>Créer une séance d’entraînement</h2><div class="spacer"></div><button class="btn" onclick="newSeance()">+ Nouvelle séance</button></div>
+  <div class="card" style="margin-bottom:16px"><p style="margin-top:0">Construisez votre séance exercice par exercice : <b>schéma tactique</b> dessiné sur le terrain (attaquants, défenseurs, ballon, plots, courses, passes, zones…), <b>consignes</b>, <b>variables</b> pour simplifier ou complexifier, et <b>critères de réussite</b>.</p><p class="muted small" style="margin-bottom:0">Une fois enregistrée, la séance est rangée dans la bibliothèque selon sa catégorie de travail et peut être reliée à une semaine de la planification.</p></div>
+  <h3>Dernières séances ${U.sector}</h3>${list.length?`<div class="cards">${list.map(seanceCard).join('')}</div>`:'<div class="empty">Aucune séance pour l’instant.</div>'}`}
+ const d=draft;
+ afterRender(()=>{document.querySelectorAll('canvas[data-schema]').forEach(c=>{const i=+c.dataset.schema;editors[i]=new SchemaEditor(c,d.exercices[i].schema)});drawThumbs()});
+ const totalEx=d.exercices.reduce((a,e)=>a+(+e.duree||0),0);
+ return`<div class="bar"><h2>${d.id?'Modifier la séance':'Nouvelle séance'}</h2><span class="badge">${U.sector}</span><div class="spacer"></div>
+ <button class="btn ghost" onclick="if(confirm('Fermer sans enregistrer les dernières modifications ?')){draft=null;render()}">Fermer</button>
+ ${d.id?`<button class="btn ghost" onclick="printSeance(null,true)">🖨 Imprimer</button>`:''}<button class="btn" onclick="saveSeance()">💾 Enregistrer dans la bibliothèque</button></div>
+ <div class="card"><div class="grid g3">
+  <label class="f" style="grid-column:span 2">Titre de la séance *<input type="text" data-f="titre" oninput="D(this)" value="${esc(d.titre)}" placeholder="ex. : Avancer et conserver le ballon au contact"></label>
+  <label class="f">Catégorie de travail (bibliothèque) *<select data-f="theme" onchange="D(this)" style="border-left:6px solid ${themeColor(d.theme)}"><option value="">— choisir —</option>${THEMES.map(t=>`<option ${d.theme===t.k?'selected':''}>${t.k}</option>`).join('')}</select></label>
+  <label class="f">Date<input type="date" data-f="date" oninput="D(this)" value="${esc(d.date)}"></label>
+  <label class="f">Durée totale (min)<input type="number" min="0" data-f="duree" oninput="D(this)" value="${esc(d.duree)}"><span class="small muted">Somme des exercices : ${totalEx} min</span></label>
+  <label class="f">Effectif / groupe<input type="text" data-f="effectif" oninput="D(this)" value="${esc(d.effectif)}" placeholder="ex. : 16 joueurs, 2 groupes"></label>
+  <label class="f" style="grid-column:span 2">Objectif principal<textarea data-f="objectif" oninput="D(this)" rows="2">${esc(d.objectif)}</textarea></label>
+  <label class="f">Éducateurs<input type="text" data-f="educateurs" oninput="D(this)" value="${esc(d.educateurs)}"></label>
+  <label class="f" style="grid-column:span 3">Matériel<input type="text" data-f="materiel" oninput="D(this)" value="${esc(d.materiel)}" placeholder="ex. : 8 ballons, 20 plots, 10 chasubles, 2 boucliers"></label>
+ </div></div>
+ ${d.exercices.map((e,i)=>`<div class="card ex">
+  <div class="ex-h"><span class="num">${i+1}</span><input type="text" class="ex-title" data-ex="${i}" data-f="titre" oninput="D(this)" value="${esc(e.titre)}"><input type="number" min="0" style="width:70px" data-ex="${i}" data-f="duree" oninput="D(this)" value="${esc(e.duree)}"> min
+  <button class="icon-btn" title="Monter" onclick="exAct(${i},'up')">⬆</button><button class="icon-btn" title="Descendre" onclick="exAct(${i},'down')">⬇</button><button class="icon-btn" title="Dupliquer (variante)" onclick="exAct(${i},'dup')">⧉</button><button class="icon-btn" title="Supprimer" onclick="exAct(${i},'del')">🗑</button></div>
+  <div class="ex-body"><div>
+   <div class="toolbar" id="tb-${i}">${TOOLS.map(([t,ic,l])=>`<button data-t="${t}" class="${t==='att'?'on':''}" onclick="setTool(${i},'${t}')" title="${l}">${ic} <span class="small">${l}</span></button>`).join('')}<span class="tsep"></span><button onclick="editors[${i}].undo()" title="Annuler">↶ Annuler</button><button onclick="editors[${i}].clear()" title="Tout effacer">✕ Effacer</button></div>
+   <canvas class="schema" data-schema="${i}"></canvas>
+   <div class="legend"><span><i style="background:#c8102e"></i>Attaquants</span><span><i style="background:#1d4ed8"></i>Défenseurs</span><span><i style="background:#16a34a"></i>Éducateur</span><span>━ course</span><span style="color:#b59400">╍ passe</span><span style="color:#ea7a2a">⤴ jeu au pied</span><span class="muted">Cliquez/touchez pour placer · glissez pour les flèches et zones</span></div>
+  </div><div>
+   <label class="f">Organisation / mise en place<textarea data-ex="${i}" data-f="organisation" oninput="D(this)" rows="2" placeholder="Espace, nombre de joueurs, rotation…">${esc(e.organisation)}</textarea></label>
+   <label class="f">Consignes<textarea data-ex="${i}" data-f="consignes" oninput="D(this)" rows="4" placeholder="Ce que les joueurs doivent faire / règles du jeu">${esc(e.consignes)}</textarea></label>
+   <div class="grid g2"><label class="f">Variable − (simplifier)<textarea class="var-m" data-ex="${i}" data-f="simplifier" oninput="D(this)" rows="3" placeholder="ex. : supériorité numérique, défense passive…">${esc(e.simplifier)}</textarea></label>
+   <label class="f">Variable + (complexifier)<textarea class="var-p" data-ex="${i}" data-f="complexifier" oninput="D(this)" rows="3" placeholder="ex. : réduire l’espace, défense active, temps limité…">${esc(e.complexifier)}</textarea></label></div>
+   <label class="f">Critères de réussite / points clés<textarea data-ex="${i}" data-f="criteres" oninput="D(this)" rows="2">${esc(e.criteres)}</textarea></label>
+  </div></div></div>`).join('')}
+ <div style="display:flex;gap:8px;margin-top:14px"><button class="btn dark" onclick="addEx()">+ Ajouter un exercice</button></div>
+ <div class="card" style="margin-top:16px"><label class="f" style="margin:0">Bilan / retour au calme / remarques<textarea data-f="bilan" oninput="D(this)" rows="3">${esc(d.bilan)}</textarea></label></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" onclick="saveSeance()">💾 Enregistrer dans la bibliothèque</button></div>`}
+function saveSeance(){
+ if(!draft.titre.trim())return toast('Donnez un titre à la séance',true);
+ if(!draft.theme)return toast('Choisissez une catégorie de travail',true);
+ const c=clone(draft);c.updatedAt=Date.now();
+ if(!c.id){c.id=uid();c.createdAt=Date.now();c.auteur=ME.nom||ME.email;S.seances.unshift(c)}else{const i=S.seances.findIndex(s=>s.id===c.id);if(i>=0)S.seances[i]=c;else S.seances.unshift(c)}
+ draft.id=c.id;save();toast('Séance enregistrée dans la bibliothèque ✔');render()}
+function editSeance(id){const s=S.seances.find(x=>x.id===id);draft=clone(s);U.sector=s.sector;U.tab='seance';closeModal();render();window.scrollTo(0,0)}
+function dupSeance(id){const s=S.seances.find(x=>x.id===id);draft={...clone(s),id:null,auteur:undefined,sector:U.sector,titre:s.titre+(s.sector===U.sector?' (copie)':` (adaptée de ${s.sector})`)};U.tab='seance';closeModal();render();toast('Copie ouverte dans l’éditeur')}
+function delSeance(id){if(!confirm('Supprimer définitivement cette séance ?'))return;S.seances=S.seances.filter(s=>s.id!==id);if(draft&&draft.id===id)draft=null;closeModal();save();render()}
+
+/* ================== BIBLIOTHÈQUE ================== */
+function seanceCard(s){return`<div class="card scard"><canvas data-thumb="${s.id}" width="360" height="224"></canvas><div class="b">
+ <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="badge t" style="background:${themeColor(s.theme)}">${esc(s.theme||'—')}</span><span class="badge">${s.sector}</span></div>
+ <h4>${esc(s.titre)}</h4><div class="small muted">${s.exercices.length} exercice(s) · ${s.duree||'?'} min${s.date?' · '+fd(s.date):''}${s.auteur?' · par '+esc(s.auteur):''}</div>${s.objectif?`<div class="small" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(s.objectif)}</div>`:''}</div>
+ <div class="acts"><button class="btn sm" onclick="viewSeanceModal('${s.id}')">Voir</button>${s.sector===U.sector?`<button class="btn sm ghost" onclick="editSeance('${s.id}')">Modifier</button>`:''}<button class="btn sm ghost" onclick="dupSeance('${s.id}')" title="Copier dans ${U.sector}">Dupliquer</button><button class="btn sm ghost" onclick="printSeance('${s.id}')">🖨</button></div></div>`}
+function drawThumbs(){document.querySelectorAll('canvas[data-thumb]').forEach(c=>{const s=S.seances.find(x=>x.id===c.dataset.thumb);if(!s)return;const ex=s.exercices.find(e=>e.schema&&e.schema.length)||s.exercices[0];drawSchema(c.getContext('2d'),c.width,c.height,ex?ex.schema:[])})}
+function viewBiblio(){
+ afterRender(drawThumbs);
+ const base=S.seances.filter(s=>U.libAll||s.sector===U.sector);
+ const q=U.libSearch.toLowerCase();
+ const list=base.filter(s=>(U.libTheme==='all'||s.theme===U.libTheme)&&(!q||(s.titre+' '+s.objectif+' '+s.exercices.map(e=>e.titre+' '+e.consignes).join(' ')).toLowerCase().includes(q)));
+ const cnt=k=>base.filter(s=>s.theme===k).length;
+ return`<div class="bar"><h2>Bibliothèque de séances</h2><div class="spacer"></div>
+  <input type="search" placeholder="🔍 Rechercher…" value="${esc(U.libSearch)}" oninput="U.libSearch=this.value;clearTimeout(window._ls);window._ls=setTimeout(()=>{render();const i=document.querySelector('input[type=search]');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)">
+  <label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" ${U.libAll?'checked':''} onchange="U.libAll=this.checked;render()"> Toutes les catégories d’âge</label>
+  <button class="btn" onclick="U.tab='seance';newSeance()">+ Nouvelle séance</button></div>
+ <div class="chips" style="margin-bottom:16px"><button class="chip ${U.libTheme==='all'?'on':''}" onclick="U.libTheme='all';render()">Toutes <small>${base.length}</small></button>
+ ${THEMES.map(t=>`<button class="chip ${U.libTheme===t.k?'on':''}" onclick="U.libTheme='${t.k}';render()"><span class="dot" style="background:${t.c}"></span>${t.k} <small>${cnt(t.k)}</small></button>`).join('')}</div>
+ ${list.length?(U.libTheme==='all'&&!q?THEMES.filter(t=>list.some(s=>s.theme===t.k)).map(t=>`<h3 style="display:flex;align-items:center;gap:8px;margin:18px 0 10px"><span class="dot" style="width:12px;height:12px;border-radius:50%;background:${t.c}"></span>${t.k}</h3><div class="cards">${list.filter(s=>s.theme===t.k).map(seanceCard).join('')}</div>`).join(''):`<div class="cards">${list.map(seanceCard).join('')}</div>`)
+ :`<div class="empty">Aucune séance ${U.libTheme!=='all'?'dans « '+esc(U.libTheme)+' »':''} pour ${U.libAll?'l’école':U.sector}.<br><br><button class="btn" onclick="U.tab='seance';newSeance()">Créer une séance</button></div>`}`}
+function seanceHTML(s){return`<div class="sd"><h2>${esc(s.titre)}</h2><div class="meta"><span class="badge t" style="background:${themeColor(s.theme)}">${esc(s.theme)}</span><span class="badge">${s.sector}</span>${s.date?`<span class="badge">📅 ${fd(s.date)}</span>`:''}<span class="badge">⏱ ${s.duree||'?'} min</span>${s.effectif?`<span class="badge">👥 ${esc(s.effectif)}</span>`:''}</div>
+ ${s.objectif?`<div class="blk"><b>Objectif</b><div class="pre">${nl(s.objectif)}</div></div>`:''}${s.materiel?`<div class="blk"><b>Matériel</b>${esc(s.materiel)}</div>`:''}${s.educateurs?`<div class="blk"><b>Éducateurs</b>${esc(s.educateurs)}</div>`:''}
+ ${s.exercices.map((e,i)=>`<div class="ex-d"><h3>${i+1}. ${esc(e.titre)} <span class="muted small">· ${e.duree||'?'} min</span></h3>${e.schema&&e.schema.length?`<img src="${schemaImg(e.schema)}" alt="schéma">`:''}
+  ${e.organisation?`<div class="blk"><b>Organisation</b><div>${nl(e.organisation)}</div></div>`:''}${e.consignes?`<div class="blk"><b>Consignes</b><div>${nl(e.consignes)}</div></div>`:''}
+  ${e.simplifier||e.complexifier?`<div class="grid g2"><div class="blk" style="border-left:4px solid #16a34a;padding-left:8px"><b>Variable − (simplifier)</b><div>${nl(e.simplifier)||'—'}</div></div><div class="blk" style="border-left:4px solid #c8102e;padding-left:8px"><b>Variable + (complexifier)</b><div>${nl(e.complexifier)||'—'}</div></div></div>`:''}
+  ${e.criteres?`<div class="blk"><b>Critères de réussite</b><div>${nl(e.criteres)}</div></div>`:''}</div>`).join('')}
+ ${s.bilan?`<div class="ex-d"><div class="blk"><b>Bilan / remarques</b><div>${nl(s.bilan)}</div></div></div>`:''}</div>`}
+function viewSeanceModal(id){const s=S.seances.find(x=>x.id===id);if(!s)return;
+ modal('Fiche séance',seanceHTML(s),null,{wide:true,extra:`<button class="btn danger" onclick="delSeance('${id}')">Supprimer</button><button class="btn ghost" onclick="printSeance('${id}')">🖨 Imprimer</button><button class="btn ghost" onclick="dupSeance('${id}')">Dupliquer dans ${U.sector}</button>${s.sector===U.sector?`<button class="btn dark" onclick="editSeance('${id}')">Modifier</button>`:''}`})}
+function printSeance(id,fromDraft){const s=fromDraft?draft:S.seances.find(x=>x.id===id);printHTML(seanceHTML(s))}
+
+/* ================== DOCUMENTS OFFICIELS ================== */
+function viewDocs(admin){
+ const q=U.docSearch.toLowerCase();
+ const list=S.docs.filter(d=>(admin?(U.docCat==='all'||catMatch(d.cats,U.docCat)):catMatch(d.cats,U.sector))&&(!q||(d.titre+' '+d.desc).toLowerCase().includes(q)));
+ const col=(part,label,cls,hint)=>{const l=list.filter(d=>d.part===part);return`<div><div class="col-h ${cls}"><h3>${label}</h3><span class="badge">${l.length}</span><div class="spacer"></div>${admin?`<button class="btn sm" onclick="docForm('${part}')">+ Ajouter</button>`:''}</div>
+  ${l.length?l.map(d=>`<div class="doc"><div class="ic">${fileIcon(d)}</div><div class="dt"><b>${esc(d.titre)}</b>${d.desc?`<div class="small muted">${esc(d.desc)}</div>`:''}<div class="small muted" style="margin-top:3px">${(d.cats||[]).includes('Toutes')?'Toutes catégories':esc((d.cats||[]).join(', '))}${d.date?' · '+fd(d.date):''}${d.file?' · '+esc(d.file.name):''}</div></div>
+  <button class="btn sm" onclick="openDoc('${d.id}')">Ouvrir</button>${admin?`<button class="icon-btn" onclick="docForm('${part}','${d.id}')">✏️</button><button class="icon-btn" onclick="delDoc('${d.id}')">🗑</button>`:''}</div>`).join(''):`<div class="empty small">${admin?hint:'Aucun document publié par le Bureau pour le moment.'}</div>`}</div>`};
+ return`<div class="bar"><h2>Documents officiels</h2>${admin?`<select onchange="U.docCat=this.value;render()"><option value="all">Toutes catégories</option>${SECTORS.map(c=>`<option ${U.docCat===c?'selected':''}>${c}</option>`).join('')}</select><span class="muted small">Les documents ajoutés ici apparaissent dans l’onglet « Documents officiels » des catégories choisies.</span>`:'<span class="badge">Lecture seule · géré par le Bureau</span>'}<div class="spacer"></div><input type="search" placeholder="🔍 Rechercher un document" value="${esc(U.docSearch)}" onchange="U.docSearch=this.value;render()"></div>
+ <div class="grid g2">${col('federation','🏛 Fédération (FFR)','','Règlements, Charte de l’École de Rugby, règles du jeu adaptées, documents de la Ligue / du Comité…')}${col('club','🔴⚫ Club','club','Projet sportif, projet éducatif, organisation, protocoles (commotion, sécurité), fiches d’inscription…')}</div>`}
+function docForm(part,id){const d=id?S.docs.find(x=>x.id===id):{part,cats:[U.docCat!=='all'?U.docCat:'Toutes'],date:today()};
+ modal(id?'Modifier le document':`Ajouter un document ${part==='federation'?'Fédération':'Club'}`,`${fIn('Titre','titre',d.titre,'text','required')}${fTa('Description','desc',d.desc,'rows=2')}
+ ${fSel('Rubrique','part',[['federation','Fédération'],['club','Club']],d.part)}${fIn('Date','date',d.date,'date')}
+ ${fCats('Visible dans les catégories',d.cats||[])}
+ ${fIn('Lien (site FFR, Drive, YouTube…)','url',d.url,'url','placeholder="https://"')}
+ <label class="f">Ou fichier ${d.file?`(actuel : ${esc(d.file.name)})`:''}<input type="file" name="file"></label>
+ <p class="small muted">Les fichiers sont stockés dans le navigateur de cet appareil. Pour les vidéos lourdes, préférez un lien.</p>`,
+ async v=>{if(!v.cats.length){toast('Choisissez au moins une catégorie',true);return false}const o={titre:v.titre,desc:v.desc,part:v.part,date:v.date,cats:v.cats,url:v.url};
+  if(v.file){o.file=await uploadFile(v.file);if(d.file)removeFile(d.file)}
+  if(!o.url&&!o.file&&!(d.file)){toast('Ajoutez un lien ou un fichier',true);return false}
+  if(id)Object.assign(d,o);else S.docs.unshift({id:uid(),createdAt:Date.now(),...o})})}
+function openDoc(id){const d=S.docs.find(x=>x.id===id);if(d.file)openFile(d.file);else if(d.url)window.open(d.url,'_blank')}
+function delDoc(id){if(!confirm('Supprimer ce document ?'))return;const d=S.docs.find(x=>x.id===id);if(d)removeFile(d.file);S.docs=S.docs.filter(d=>d.id!==id);save();render()}
+
+/* ================== FORMATION (lecteur, secteurs) ================== */
+function viewFormReader(){
+ const F=S.formation,t=today();
+ const ses=F.sessions.filter(s=>catMatch(s.cats,U.sector)).sort((a,b)=>a.date.localeCompare(b.date));
+ const up=ses.filter(s=>s.date>=t),past=ses.filter(s=>s.date<t).reverse();
+ const sup=F.supports.filter(s=>catMatch(s.cats,U.sector));
+ const crs=F.comptesRendus.filter(c=>{const s=F.sessions.find(x=>x.id===c.sessionId);return catMatch(c.cats||(s&&s.cats),U.sector)}).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ return`<div class="bar"><h2>Formation interne</h2><span class="badge">Lecture seule · gérée par le Bureau</span></div>
+ <div class="grid g2" style="margin-bottom:18px"><div class="card"><h3>📅 Prochaines formations</h3>${up.length?up.map(sessionLine).join(''):'<p class="muted small">Aucune formation programmée.</p>'}</div>
+ <div class="card"><h3>🕘 Formations passées</h3>${past.length?past.slice(0,6).map(sessionLine).join(''):'<p class="muted small">—</p>'}</div></div>
+ <h3>🎬 Supports de formation</h3>${sup.length?`<div class="cards" style="margin-bottom:18px">${sup.map(supportCard(false)).join('')}</div>`:'<div class="empty" style="margin-bottom:18px">Aucun support disponible pour le moment.</div>'}
+ <h3>📝 Comptes rendus</h3>${crs.length?crs.map(c=>crDetails(c,false)).join(''):'<div class="empty">Aucun compte rendu.</div>'}`}
+function sessionLine(s){return`<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="text-align:center;min-width:48px;background:#f4f4f5;border-radius:8px;padding:4px"><b style="font-size:18px;display:block;color:var(--red)">${s.date.slice(8)}</b><span class="small">${MONTHS[+s.date.slice(5,7)-1].slice(0,4)}.</span></div><div><b>${esc(s.titre)}</b><div class="small muted">${s.heure?esc(s.heure)+(s.heureFin?'–'+esc(s.heureFin):'')+' · ':''}${esc(s.lieu||'')}${s.formateur?' · '+esc(s.formateur):''}</div><div class="small">${(s.cats||[]).map(c=>`<span class="badge">${c}</span>`).join(' ')}</div></div></div>`}
+const supportCard=admin=>s=>`<div class="card" style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:26px">${fileIcon(s)}</span><div style="flex:1"><b>${esc(s.titre)}</b><div class="small muted">${esc(s.type||'')}${s.theme?' · '+esc(s.theme):''}</div></div></div>${s.desc?`<div class="small">${esc(s.desc)}</div>`:''}<div class="small">${(s.cats||[]).map(c=>`<span class="badge">${c}</span>`).join(' ')}</div><div style="display:flex;gap:4px;margin-top:auto"><button class="btn sm" onclick="openSupport('${s.id}')">${fileIcon(s)==='🎬'?'▶ Regarder':'Ouvrir'}</button>${admin?`<button class="btn sm ghost" onclick="supportForm('${s.id}')">Modifier</button><button class="btn sm danger" onclick="delItem('supports','${s.id}')">🗑</button>`:''}</div></div>`;
+async function openSupport(id){const s=S.formation.supports.find(x=>x.id===id);const emb=ytEmbed(s.url);
+ if(emb)return modal(esc(s.titre),`<div class="video"><iframe src="${emb}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe></div>${s.desc?`<p>${nl(s.desc)}</p>`:''}`,null,{wide:true});
+ if(s.file&&s.file.type.startsWith('video'))return modal(esc(s.titre),`<div class="video"><video controls src="${await fileURL(s.file)}"></video></div>${s.desc?`<p>${nl(s.desc)}</p>`:''}`,null,{wide:true});
+ if(s.file)return openFile(s.file);if(s.url)window.open(s.url,'_blank')}
+function crDetails(c,admin){const s=S.formation.sessions.find(x=>x.id===c.sessionId);return`<details class="cr"><summary>${fd(c.date)} — ${esc(c.titre)} ${s?`<span class="badge">${esc(s.titre)}</span>`:''}</summary><div class="in">
+ ${c.redacteur?`<p class="small muted">Rédigé par ${esc(c.redacteur)}</p>`:''}${c.participants?`<p><b>Participants :</b> ${esc(c.participants)}</p>`:''}
+ ${c.contenu?`<p><b>Contenu abordé</b><br>${nl(c.contenu)}</p>`:''}${c.points?`<p><b>Points clés à retenir</b><br>${nl(c.points)}</p>`:''}${c.actions?`<p><b>Actions / suite à donner</b><br>${nl(c.actions)}</p>`:''}
+ ${admin?`<div style="display:flex;gap:6px"><button class="btn sm ghost" onclick="crForm('${c.id}')">Modifier</button><button class="btn sm ghost" onclick="printHTML(document.querySelector('[data-cr=\\'${c.id}\\']').innerHTML)">🖨</button><button class="btn sm danger" onclick="delItem('comptesRendus','${c.id}')">Supprimer</button></div><div hidden data-cr="${c.id}"><h2>Compte rendu de formation</h2><h3>${esc(c.titre)} — ${fd(c.date)}</h3>${c.participants?`<p><b>Participants :</b> ${esc(c.participants)}</p>`:''}<p><b>Contenu</b><br>${nl(c.contenu)}</p><p><b>Points clés</b><br>${nl(c.points)}</p><p><b>Actions</b><br>${nl(c.actions)}</p></div>`:''}</div></details>`}
+function delItem(coll,id){if(!confirm('Supprimer cet élément ?'))return;if(coll==='supports'){const x=S.formation.supports.find(x=>x.id===id);if(x)removeFile(x.file)}S.formation[coll]=S.formation[coll].filter(x=>x.id!==id);if(coll==='sessions')delete S.formation.pointage[id];closeModal();save();render()}
+
+/* ================== ACCÈS & COMPTES ================== */
+const isBureau=()=>ME&&ME.role==='bureau';
+const ROLE_LABEL={en_attente:'En attente de validation',educateur:'Éducateur',bureau:'Bureau'};
+let AUTH_MODE='login';
+function authView(mode,msg){AUTH_MODE=mode;document.querySelector('.app').classList.add('hidden');const a=document.getElementById('auth');a.classList.add('on');
+ const head=`<h1>OYONNAX <span>RUGBY</span></h1><div class="muted small">École de Rugby · Espace éducateurs</div>`;
+ const forms={
+  login:`<h3 style="margin:18px 0 0">Connexion</h3><form onsubmit="doLogin(event)"><input type="email" id="a-email" placeholder="Adresse e-mail" required autocomplete="email"><input type="password" id="a-pass" placeholder="Mot de passe" required autocomplete="current-password"><button class="btn">Se connecter</button></form>
+   <p class="small" style="display:flex;justify-content:space-between;margin-bottom:0"><button class="lnk" onclick="authView('signup')">Créer un compte</button><button class="lnk" onclick="authView('forgot')">Mot de passe oublié ?</button></p>`,
+  signup:`<h3 style="margin:18px 0 0">Créer un compte éducateur</h3><form onsubmit="doSignup(event)"><input type="text" id="a-nom" placeholder="Prénom et nom" required><input type="email" id="a-email" placeholder="Adresse e-mail" required autocomplete="email"><input type="password" id="a-pass" placeholder="Mot de passe (8 caractères min.)" minlength="8" required autocomplete="new-password"><button class="btn">Créer mon compte</button></form>
+   <p class="small muted">Votre accès devra ensuite être validé par le Bureau.</p><button class="lnk" onclick="authView('login')">← J’ai déjà un compte</button>`,
+  forgot:`<h3 style="margin:18px 0 0">Mot de passe oublié</h3><form onsubmit="doForgot(event)"><input type="email" id="a-email" placeholder="Adresse e-mail" required><button class="btn">Recevoir un lien par e-mail</button></form><button class="lnk" onclick="authView('login')">← Retour</button>`,
+  newpass:`<h3 style="margin:18px 0 0">Nouveau mot de passe</h3><form onsubmit="doNewPass(event)"><input type="password" id="a-pass" placeholder="Nouveau mot de passe (8 caractères min.)" minlength="8" required autocomplete="new-password"><button class="btn">Enregistrer</button></form>`,
+  pending:`<div style="font-size:40px;margin-top:16px">⏳</div><h3 style="margin:6px 0">Compte en attente de validation</h3><p class="small">Bonjour ${esc(ME&&ME.nom||'')} ! Votre compte est bien créé. Un membre du Bureau doit maintenant valider votre accès à la plateforme.</p><div style="display:flex;gap:8px"><button class="btn" onclick="recheck()">Vérifier à nouveau</button><button class="btn ghost" onclick="logout()">Se déconnecter</button></div>`,
+  setup:`<h3 style="margin:18px 0 6px">Configuration requise</h3><p class="small">La plateforme n’est pas encore reliée à sa base de données. Renseignez l’adresse et la clé publique du projet Supabase dans le fichier <code>config.js</code> (voir le guide d’installation).</p>`,
+  loading:`<p class="muted" style="margin-top:18px">Chargement…</p>`};
+ a.innerHTML=`<div class="box">${head}${forms[mode]}<p class="msg" id="a-msg" style="color:${msg&&msg.ok?'#15803d':'#b91c1c'}">${msg?esc(msg.t||msg):''}</p></div>`;
+ setTimeout(()=>a.querySelector('input')?.focus(),30)}
+const amsg=(t,ok)=>{const m=document.getElementById('a-msg');if(m){m.textContent=t;m.style.color=ok?'#15803d':'#b91c1c'}};
+const frErr=e=>{const m=(e&&e.message)||String(e);if(/Invalid login/i.test(m))return'E-mail ou mot de passe incorrect.';if(/Email not confirmed/i.test(m))return'Adresse e-mail non confirmée : cliquez sur le lien reçu par e-mail.';if(/already registered/i.test(m))return'Un compte existe déjà avec cette adresse.';if(/rate limit/i.test(m))return'Trop de tentatives, réessayez dans quelques minutes.';return m};
+const redirectURL=()=>location.origin+location.pathname;
+async function doLogin(e){e.preventDefault();amsg('Connexion…',true);const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('a-email').value.trim(),password:document.getElementById('a-pass').value});if(error)return amsg(frErr(error));enter(data.user)}
+async function doSignup(e){e.preventDefault();amsg('Création…',true);const nom=document.getElementById('a-nom').value.trim();
+ const {data,error}=await sb.auth.signUp({email:document.getElementById('a-email').value.trim(),password:document.getElementById('a-pass').value,options:{data:{nom},emailRedirectTo:redirectURL()}});
+ if(error)return amsg(frErr(error));if(data.session)return enter(data.user);authView('login',{t:'Compte créé ! Cliquez sur le lien de confirmation reçu par e-mail, puis connectez-vous.',ok:true})}
+async function doForgot(e){e.preventDefault();const {error}=await sb.auth.resetPasswordForEmail(document.getElementById('a-email').value.trim(),{redirectTo:redirectURL()});if(error)return amsg(frErr(error));amsg('Si un compte existe, un e-mail avec un lien vient d’être envoyé.',true)}
+async function doNewPass(e){e.preventDefault();const {data,error}=await sb.auth.updateUser({password:document.getElementById('a-pass').value});if(error)return amsg(frErr(error));history.replaceState(null,'',redirectURL());toast('Mot de passe modifié');enter(data.user)}
+async function logout(){await sb.auth.signOut();document.getElementById('who').dataset.me='';ME=null;S=DEF();shadow.clear();authView('login')}
+async function recheck(){const {data}=await sb.auth.getUser();if(data.user)enter(data.user);else authView('login')}
+let entered=false;
+async function enter(user){authView('loading');
+ const {data:prof,error}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+ if(error){return authView('login',frErr(error))}
+ if(!prof){ME={id:user.id,nom:'',role:'en_attente'};return authView('pending')}
+ ME=prof;if(ME.role==='en_attente')return authView('pending');
+ try{await loadAll()}catch(e){return authView('login','Chargement impossible : '+frErr(e))}
+ if(!entered){subscribe();entered=true}
+ document.getElementById('auth').classList.remove('on');document.querySelector('.app').classList.remove('hidden');
+ if(U.sector==='Bureau'&&!isBureau())U.sector='M8';render()}
+// Gestion des comptes (Bureau)
+let USERS=null;
+async function loadUsers(){const {data,error}=await sb.from('profiles').select('*').order('created_at');if(error){toast(frErr(error),true);USERS=[];}else USERS=data;render()}
+function viewUsers(){if(!USERS){loadUsers();return'<p class="muted">Chargement…</p>'}
+ const pend=USERS.filter(u=>u.role==='en_attente');
+ return`<div class="bar"><h2>Comptes de la plateforme</h2><span class="muted small">Chaque éducateur crée son compte depuis la page de connexion, puis vous validez son accès ici.</span><div class="spacer"></div><button class="btn ghost" onclick="USERS=null;render()">↻ Actualiser</button></div>
+ ${pend.length?`<div class="card" style="background:#fff7ed;border-color:#fed7aa;margin-bottom:14px"><b>⏳ ${pend.length} compte(s) en attente de validation</b></div>`:''}
+ <div class="card"><table><thead><tr><th>Nom</th><th>E-mail</th><th>Inscrit le</th><th>Accès</th></tr></thead><tbody>
+ ${USERS.map(u=>`<tr><td><b>${esc(u.nom||'—')}</b>${u.id===ME.id?' <span class="badge">vous</span>':''}</td><td class="small">${esc(u.email)}</td><td class="small">${fd((u.created_at||'').slice(0,10))}</td>
+ <td><select onchange="setRole('${u.id}',this.value,this)" ${u.id===ME.id?'disabled title="Vous ne pouvez pas modifier votre propre accès"':''}>${[['en_attente','⏳ En attente / bloqué'],['educateur','🏉 Éducateur'],['bureau','🗂 Bureau']].map(([v,l])=>`<option value="${v}" ${u.role===v?'selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>
+ <p class="small muted" style="margin-bottom:0"><b>Éducateur</b> : planification, séances, bibliothèque, lecture des documents et de la formation. <b>Bureau</b> : tout, y compris formation interne, entretiens, documents officiels, tournoi et gestion des comptes. <b>En attente / bloqué</b> : aucun accès.</p></div>`}
+async function setRole(id,role,el){const {error}=await sb.from('profiles').update({role}).eq('id',id);if(error){toast(frErr(error),true);el.value=USERS.find(u=>u.id===id).role;return}USERS.find(u=>u.id===id).role=role;toast('Accès mis à jour');render()}
+
+/* ================== BUREAU ================== */
+function viewBureau(){
+ if(!isBureau())return`<section class="content"><div class="empty">Espace réservé aux membres du Bureau.</div></section>`;
+ const tabs=[['formation','🎓 Formation interne'],['docs','📄 Documents officiels'],['tournoi','🏆 Tournoi Savoirin'],['users','👥 Comptes']];
+ return`<header class="page-h"><h1>Bureau<span>${SECTOR_LABEL.Bureau}</span></h1><nav class="tabs">${tabs.map(([k,l])=>`<button class="${U.bTab===k?'on':''}" onclick="U.bTab='${k}';${k==='users'?'USERS=null;':''}render()">${l}</button>`).join('')}</nav></header>
+ <section class="content">${U.bTab==='tournoi'?viewTournoi():U.bTab==='docs'?viewDocs(true):U.bTab==='users'?viewUsers():viewFormAdmin()}</section>`}
+function viewFormAdmin(){
+ const st=[['calendrier','📅 Calendrier'],['cr','📝 Comptes rendus'],['supports','🎬 Supports'],['pointage','✅ Pointage des éducateurs'],['entretiens','💬 Entretiens']];
+ const v={calendrier:viewCal,cr:viewCR,supports:viewSupports,pointage:viewPointage,entretiens:viewEntretiens}[U.fTab]();
+ const F=S.formation;
+ return`<div class="kpi"><div class="card"><b>${F.sessions.filter(s=>s.date>=today()).length}</b><span>formations à venir</span></div><div class="card"><b>${F.educateurs.length}</b><span>éducateurs</span></div><div class="card"><b>${F.supports.length}</b><span>supports</span></div><div class="card"><b>${F.entretiens.length}</b><span>entretiens réalisés</span></div></div>
+ <div class="subtabs">${st.map(([k,l])=>`<button class="${U.fTab===k?'on':''}" onclick="U.fTab='${k}';render()">${l}</button>`).join('')}</div>${v}`}
+// Calendrier
+function viewCal(){
+ const[y,mo]=U.calMonth.split('-').map(Number);const first=new Date(y,mo-1,1);const st=new Date(first);st.setDate(1-((first.getDay()+6)%7));
+ const F=S.formation,t=today();let cells='';
+ for(let i=0;i<42;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=iso(d);const evs=F.sessions.filter(s=>s.date===k);
+  cells+=`<div class="dc ${d.getMonth()!==mo-1?'out':''} ${k===t?'today':''}" onclick="sessionForm(null,'${k}')"><span class="dn">${d.getDate()}</span>${evs.map(e=>`<span class="ev" onclick="event.stopPropagation();sessionForm('${e.id}')" title="${esc(e.titre)}">${esc(e.heure||'')} ${esc(e.titre)}</span>`).join('')}</div>`}
+ const up=F.sessions.filter(s=>s.date>=t).sort((a,b)=>a.date.localeCompare(b.date));
+ return`<div class="bar"><button class="btn ghost sm" onclick="calNav(-1)">◀</button><h2 style="text-transform:capitalize;min-width:180px;text-align:center">${MONTHS[mo-1]} ${y}</h2><button class="btn ghost sm" onclick="calNav(1)">▶</button><button class="btn ghost sm" onclick="U.calMonth=today().slice(0,7);render()">Aujourd’hui</button><div class="spacer"></div><button class="btn" onclick="sessionForm()">+ Programmer une formation</button></div>
+ <div class="grid" style="grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr)"><div class="cal">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d=>`<div class="dh">${d}</div>`).join('')}${cells}</div>
+ <div class="card"><h3>À venir</h3>${up.length?up.map(s=>`<div onclick="sessionForm('${s.id}')" style="cursor:pointer">${sessionLine(s)}</div>`).join(''):'<p class="muted small">Aucune formation programmée. Cliquez sur un jour du calendrier pour en ajouter une.</p>'}</div></div>`}
+function calNav(n){let[y,m]=U.calMonth.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}U.calMonth=`${y}-${pad(m)}`;render()}
+function sessionForm(id,date){const F=S.formation;const s=id?F.sessions.find(x=>x.id===id):{date:date||today(),heure:'18:30',heureFin:'20:30',cats:['Toutes']};
+ modal(id?'Modifier la formation':'Programmer une formation',`${fIn('Intitulé','titre',s.titre,'text','required placeholder="ex. : Le plaquage en sécurité chez les M10"')}
+ <div class="grid g3">${fIn('Date','date',s.date,'date','required')}${fIn('Début','heure',s.heure,'time')}${fIn('Fin','heureFin',s.heureFin,'time')}</div>
+ <div class="grid g2">${fIn('Lieu','lieu',s.lieu,'text','placeholder="Club-house, terrain annexe…"')}${fIn('Formateur / intervenant','formateur',s.formateur)}</div>
+ ${fCats('Éducateurs concernés',s.cats||[])}${fTa('Programme / description','description',s.description,'rows=4')}`,
+ v=>{const o={titre:v.titre,date:v.date,heure:v.heure,heureFin:v.heureFin,lieu:v.lieu,formateur:v.formateur,cats:v.cats,description:v.description};if(id)Object.assign(s,o);else F.sessions.push({id:uid(),...o})},
+ {extra:id?`<button class="btn danger" onclick="delItem('sessions','${id}')">Supprimer</button><button class="btn ghost" onclick="closeModal();U.fTab='pointage';render()">✅ Pointage</button>`:''})}
+// Comptes rendus
+function viewCR(){const l=[...S.formation.comptesRendus].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ return`<div class="bar"><h2>Comptes rendus de formation</h2><div class="spacer"></div><button class="btn" onclick="crForm()">+ Nouveau compte rendu</button></div>${l.length?l.map(c=>crDetails(c,true)).join(''):'<div class="empty">Aucun compte rendu pour l’instant.</div>'}`}
+function crForm(id){const F=S.formation;const c=id?F.comptesRendus.find(x=>x.id===id):{date:today()};
+ const ses=[...F.sessions].sort((a,b)=>b.date.localeCompare(a.date));
+ modal(id?'Modifier le compte rendu':'Nouveau compte rendu',`${fSel('Formation concernée','sessionId',[['','— aucune —'],...ses.map(s=>[s.id,fd(s.date)+' · '+s.titre])],c.sessionId)}
+ ${fIn('Titre','titre',c.titre,'text','required')}<div class="grid g2">${fIn('Date','date',c.date,'date')}${fIn('Rédacteur','redacteur',c.redacteur)}</div>
+ ${fTa('Participants (laisser vide = repris automatiquement du pointage)','participants',c.participants,'rows=2')}${fTa('Contenu abordé','contenu',c.contenu,'rows=5')}${fTa('Points clés à retenir','points',c.points,'rows=3')}${fTa('Actions / suite à donner','actions',c.actions,'rows=3')}`,
+ v=>{if(!v.participants&&v.sessionId){const p=F.pointage[v.sessionId]||{};v.participants=F.educateurs.filter(e=>p[e.id]==='P').map(e=>e.prenom+' '+e.nom).join(', ')}if(id)Object.assign(c,v);else F.comptesRendus.push({id:uid(),...v})},{wide:true})}
+// Supports
+function viewSupports(){const l=S.formation.supports;
+ return`<div class="bar"><h2>Supports de formation</h2><span class="muted small">Vidéos et documents visibles par les éducateurs dans l’onglet « Formation interne » de leur catégorie.</span><div class="spacer"></div><button class="btn" onclick="supportForm()">+ Ajouter un support</button></div>
+ ${l.length?`<div class="cards">${l.map(supportCard(true)).join('')}</div>`:'<div class="empty">Aucun support. Ajoutez une vidéo (lien YouTube/Vimeo ou fichier) ou un document.</div>'}`}
+function supportForm(id){const F=S.formation;const s=id?F.supports.find(x=>x.id===id):{type:'Vidéo',cats:['Toutes']};
+ modal(id?'Modifier le support':'Ajouter un support',`${fIn('Titre','titre',s.titre,'text','required')}<div class="grid g2">${fSel('Type','type',SUP_TYPES,s.type)}${fSel('Thème','theme',[['','—'],...THEMES.map(t=>t.k),'Sécurité / santé','Pédagogie','Arbitrage','Règlement'],s.theme)}</div>
+ ${fCats('Visible pour',s.cats||[])}${fIn('Lien (YouTube, Vimeo, Drive…)','url',s.url,'url','placeholder="https://"')}<label class="f">Ou fichier ${s.file?`(actuel : ${esc(s.file.name)})`:''}<input type="file" name="file"></label>${fTa('Description','desc',s.desc,'rows=3')}`,
+ async v=>{if(!v.cats.length){toast('Choisissez au moins une catégorie',true);return false}const o={titre:v.titre,type:v.type,theme:v.theme,cats:v.cats,url:v.url,desc:v.desc};if(v.file){o.file=await uploadFile(v.file);if(s.file)removeFile(s.file)}if(!o.url&&!o.file&&!s.file){toast('Ajoutez un lien ou un fichier',true);return false}if(id)Object.assign(s,o);else F.supports.unshift({id:uid(),createdAt:Date.now(),...o})})}
+// Pointage
+function viewPointage(){const F=S.formation;
+ const edus=F.educateurs.filter(e=>U.pointCat==='all'||e.categorie===U.pointCat).sort((a,b)=>(SECTORS.indexOf(a.categorie)-SECTORS.indexOf(b.categorie))||a.nom.localeCompare(b.nom));
+ const suivis=edus.filter(e=>e.suivi!==false);
+ const ses=[...F.sessions].filter(s=>U.pointCat==='all'||catMatch(s.cats,U.pointCat)).sort((a,b)=>a.date.localeCompare(b.date));
+ return`<div class="bar"><h2>Éducateurs & pointage</h2><select onchange="U.pointCat=this.value;render()"><option value="all">Toutes catégories</option>${[...SECTORS,'Bureau'].map(c=>`<option ${U.pointCat===c?'selected':''}>${c}</option>`).join('')}</select><div class="spacer"></div><button class="btn ghost" onclick="window.print()">🖨</button><button class="btn" onclick="eduForm()">+ Ajouter un éducateur</button></div>
+ <div class="card" style="margin-bottom:16px"><h3>Pointage des présences aux formations <span class="small muted" style="font-weight:400">— cliquez sur une case : P (présent) → A (absent) → E (excusé) → vide</span></h3>
+ ${suivis.length&&ses.length?`<div class="pt"><table><thead><tr><th>Éducateur</th><th>Cat.</th>${ses.map(s=>`<th class="rot" title="${esc(s.titre)}">${fd(s.date).slice(0,5)}<br><span style="font-weight:400">${esc(s.titre.slice(0,18))}${s.titre.length>18?'…':''}</span></th>`).join('')}<th>Taux</th></tr></thead><tbody>
+ ${suivis.map(e=>`<tr><td><b>${esc(e.prenom)} ${esc(e.nom)}</b></td><td><span class="badge">${e.categorie}</span></td>${ses.map(s=>{const v=(F.pointage[s.id]||{})[e.id]||'';return`<td class="c"><button class="pbtn ${v}" onclick="cyclePoint('${s.id}','${e.id}',this)">${v}</button></td>`}).join('')}<td id="rate-${e.id}"><b>${rate(e.id)}</b></td></tr>`).join('')}</tbody></table></div>`
+ :`<p class="muted small">${!ses.length?'Programmez une formation dans le calendrier, ':''}${!suivis.length?'ajoutez des éducateurs suivis, ':''}puis pointez les présences ici.</p>`}</div>
+ <div class="card"><h3>Annuaire des éducateurs</h3>${edus.length?`<table><thead><tr><th>Nom</th><th>Catégorie</th><th>Rôle</th><th>Diplôme</th><th>Contact</th><th>Suivi</th><th>Entretiens</th><th></th></tr></thead><tbody>
+ ${edus.map(e=>`<tr><td><b>${esc(e.prenom)} ${esc(e.nom)}</b></td><td><span class="badge">${e.categorie}</span></td><td class="small">${esc(e.role)}</td><td class="small">${esc(e.diplome)}${e.formationVisee?`<br><span class="muted">→ ${esc(e.formationVisee)}</span>`:''}</td><td class="small">${esc(e.tel||'')}<br>${esc(e.email||'')}</td><td>${e.suivi!==false?'✅':'—'}</td><td><a href="#" onclick="U.entEdu='${e.id}';U.fTab='entretiens';render();return false">${F.entretiens.filter(x=>x.eduId===e.id).length}</a></td><td style="white-space:nowrap"><button class="icon-btn" onclick="eduForm('${e.id}')">✏️</button><button class="icon-btn" onclick="delEdu('${e.id}')">🗑</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted small">Aucun éducateur enregistré.</p>'}</div>`}
+function rate(eid){const F=S.formation;let p=0,n=0;F.sessions.forEach(s=>{const v=(F.pointage[s.id]||{})[eid];if(v){n++;if(v==='P')p++}});return n?Math.round(p/n*100)+' %':'—'}
+function cyclePoint(sid,eid,btn){const F=S.formation;F.pointage[sid]=F.pointage[sid]||{};const o=['','P','A','E'];const v=o[(o.indexOf(F.pointage[sid][eid]||'')+1)%4];if(v)F.pointage[sid][eid]=v;else delete F.pointage[sid][eid];btn.textContent=v;btn.className='pbtn '+v;document.getElementById('rate-'+eid).innerHTML='<b>'+rate(eid)+'</b>';save()}
+function eduForm(id){const F=S.formation;const e=id?F.educateurs.find(x=>x.id===id):{categorie:U.pointCat!=='all'?U.pointCat:'M8',role:'Éducateur',diplome:DIPLOMES[0],suivi:true};
+ modal(id?'Modifier l’éducateur':'Ajouter un éducateur',`<div class="grid g2">${fIn('Prénom','prenom',e.prenom,'text','required')}${fIn('Nom','nom',e.nom,'text','required')}
+ ${fSel('Catégorie','categorie',[...SECTORS,'Bureau'],e.categorie)}${fSel('Rôle','role',ROLES,e.role)}${fSel('Diplôme actuel','diplome',DIPLOMES,e.diplome)}${fIn('Formation visée','formationVisee',e.formationVisee)}
+ ${fIn('Téléphone','tel',e.tel,'tel')}${fIn('E-mail','email',e.email,'email')}</div>
+ <label class="f" style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="suivi" ${e.suivi!==false?'checked':''} style="width:auto;display:inline"> Éducateur suivi dans le plan de formation interne</label>${fTa('Notes','notes',e.notes,'rows=2')}`,
+ v=>{if(id)Object.assign(e,v);else F.educateurs.push({id:uid(),...v})})}
+function delEdu(id){if(!confirm('Supprimer cet éducateur (et ses pointages) ?'))return;const F=S.formation;F.educateurs=F.educateurs.filter(e=>e.id!==id);Object.values(F.pointage).forEach(p=>delete p[id]);save();render()}
+// Entretiens
+function viewEntretiens(){const F=S.formation;const edu=id=>F.educateurs.find(e=>e.id===id);
+ const l=F.entretiens.filter(x=>U.entEdu==='all'||x.eduId===U.entEdu).sort((a,b)=>b.date.localeCompare(a.date));
+ return`<div class="bar"><h2>Entretiens avec les éducateurs</h2><select onchange="U.entEdu=this.value;render()"><option value="all">Tous les éducateurs</option>${F.educateurs.map(e=>`<option value="${e.id}" ${U.entEdu===e.id?'selected':''}>${esc(e.prenom+' '+e.nom)} (${e.categorie})</option>`).join('')}</select><div class="spacer"></div><button class="btn" onclick="entForm()">+ Nouvel entretien</button></div>
+ ${!F.educateurs.length?'<div class="empty">Ajoutez d’abord des éducateurs dans « Pointage des éducateurs ».</div>':l.length?l.map(x=>{const e=edu(x.eduId);return`<div class="card" style="margin-bottom:10px" id="ent-${x.id}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:16px">${e?esc(e.prenom+' '+e.nom):'(éducateur supprimé)'}</b>${e?`<span class="badge">${e.categorie}</span>`:''}<span class="badge t" style="background:#141414">${esc(x.type)}</span><span class="muted small">${fd(x.date)}${x.conduitPar?' · mené par '+esc(x.conduitPar):''}</span><div class="spacer"></div><button class="icon-btn" onclick="printHTML(document.getElementById('ent-${x.id}').innerHTML)">🖨</button><button class="icon-btn" onclick="entForm('${x.id}')">✏️</button><button class="icon-btn" onclick="delItem('entretiens','${x.id}')">🗑</button></div>
+ <div class="grid g2" style="margin-top:10px">${[['Points forts','pointsForts'],['Axes de progrès','axes'],['Objectifs fixés','objectifs'],['Besoins de formation','besoins']].map(([l,k])=>x[k]?`<div><b class="small muted" style="text-transform:uppercase">${l}</b><div class="pre">${nl(x[k])}</div></div>`:'').join('')}</div>${x.prochain?`<p class="small" style="margin-bottom:0">📅 Prochain point : <b>${fd(x.prochain)}</b></p>`:''}</div>`}).join(''):'<div class="empty">Aucun entretien enregistré.</div>'}`}
+function entForm(id){const F=S.formation;const x=id?F.entretiens.find(e=>e.id===id):{date:today(),type:ENT_TYPES[0],eduId:U.entEdu!=='all'?U.entEdu:''};
+ if(!F.educateurs.length)return toast('Ajoutez d’abord un éducateur',true);
+ modal(id?'Modifier l’entretien':'Nouvel entretien',`<div class="grid g2">${fSel('Éducateur','eduId',F.educateurs.map(e=>[e.id,`${e.prenom} ${e.nom} (${e.categorie})`]),x.eduId)}${fSel('Type','type',ENT_TYPES,x.type)}${fIn('Date','date',x.date,'date','required')}${fIn('Mené par','conduitPar',x.conduitPar)}</div>
+ ${fTa('Points forts','pointsForts',x.pointsForts,'rows=3')}${fTa('Axes de progrès','axes',x.axes,'rows=3')}${fTa('Objectifs fixés','objectifs',x.objectifs,'rows=3')}${fTa('Besoins de formation','besoins',x.besoins,'rows=2')}${fIn('Prochain point prévu le','prochain',x.prochain,'date')}`,
+ v=>{if(id)Object.assign(x,v);else F.entretiens.push({id:uid(),...v})},{wide:true})}
+
+/* ================== TOURNOI SAVOIRIN ================== */
+const curT=()=>S.tournois.find(t=>t.id===U.tId);
+const curC=()=>curT().cats[U.tCat];
+const tName=(c,id)=>{const e=c.equipes.find(x=>x.id===id);return e?esc(e.nom):'?'};
+function newCatCfg(k){return{actif:true,equipes:[],nbPoules:2,nbTerrains:2,terrainDebut:1,duree:DUREE_DEF[k],pause:3,brassage:null,classement:null,nbGroupes:2,groupNames:''}}
+function viewTournoi(){
+ if(!U.tId||!curT()){U.tId=null;
+  return`<div class="bar"><h2>Tournoi Savoirin</h2><div class="spacer"></div><button class="btn" onclick="tForm()">+ Créer un tournoi</button></div>
+  <div class="card" style="margin-bottom:16px"><p style="margin:0">Organisation du tournoi pour les catégories <b>M6 à M14</b> : inscription des équipes, <b>phase de brassage le matin</b> en poules, puis <b>phase de classement l’après-midi</b> (poules de niveau Or / Argent / Bronze… constituées automatiquement d’après les résultats du matin), planning des terrains, saisie des scores en direct et classement final.</p></div>
+  ${S.tournois.length?`<div class="cards">${S.tournois.map(t=>{const cs=T_CATS.filter(k=>t.cats[k]&&t.cats[k].actif);return`<div class="card"><h3>🏆 ${esc(t.nom)}</h3><div class="small muted">${fdl(t.date)}${t.lieu?' · '+esc(t.lieu):''}</div><div class="chips" style="margin:10px 0">${cs.map(k=>`<span class="badge">${k} · ${t.cats[k].equipes.length} éq.</span>`).join('')}</div><button class="btn sm" onclick="U.tId='${t.id}';U.tCat='general';render()">Ouvrir</button></div>`}).join('')}</div>`:'<div class="empty">Aucun tournoi. Créez le premier !</div>'}`}
+ const T=curT();const cs=T_CATS.filter(k=>T.cats[k]&&T.cats[k].actif);if(U.tCat!=='general'&&!cs.includes(U.tCat))U.tCat='general';
+ const status=c=>c.classement?'Classement en cours':c.brassage?'Brassage en cours':c.equipes.length+' équipe(s)';
+ return`<div class="bar"><button class="btn ghost sm" onclick="U.tId=null;render()">◀ Tournois</button><h2>🏆 ${esc(T.nom)}</h2><span class="muted small">${fdl(T.date)}${T.lieu?' · '+esc(T.lieu):''}</span></div>
+ <div class="tcat-tabs"><button class="${U.tCat==='general'?'on':''}" onclick="U.tCat='general';render()">⚙️ Général<small>paramètres & résultats</small></button>${cs.map(k=>`<button class="${U.tCat===k?'on':''}" onclick="U.tCat='${k}';U.tStep=autoStep(curT().cats['${k}']);render()">${k}<small>${status(T.cats[k])}</small></button>`).join('')}</div>
+ ${U.tCat==='general'?viewTGeneral():viewTCat()}`}
+const autoStep=c=>c.classement?'classement':c.brassage?'brassage':'equipes';
+function tForm(id){const T=id?S.tournois.find(t=>t.id===id):{nom:'Tournoi Savoirin '+(new Date().getFullYear()+1),date:'',lieu:'Oyonnax',pts:{v:3,n:2,d:1},debutMatin:'09:30',debutAprem:'13:30',cats:{}};
+ const act=T_CATS.filter(k=>!id||(T.cats[k]&&T.cats[k].actif));
+ modal(id?'Paramètres du tournoi':'Créer un tournoi',`${fIn('Nom du tournoi','nom',T.nom,'text','required')}<div class="grid g2">${fIn('Date','date',T.date,'date','required')}${fIn('Lieu','lieu',T.lieu)}</div>
+ ${fCats('Catégories engagées',act,false,T_CATS)}
+ <div class="grid g2">${fIn('Début phase de brassage (matin)','debutMatin',T.debutMatin,'time')}${fIn('Début phase de classement (après-midi)','debutAprem',T.debutAprem,'time')}</div>
+ <label class="f">Barème des points</label><div class="grid g3">${fIn('Victoire','pv',T.pts.v,'number','min=0')}${fIn('Match nul','pn',T.pts.n,'number','min=0')}${fIn('Défaite','pd',T.pts.d,'number','min=0')}</div>
+ <p class="small muted">Départage en cas d’égalité de points : différence d’essais, puis essais marqués, puis confrontation directe.</p>`,
+ v=>{if(!v.cats.length){toast('Choisissez au moins une catégorie',true);return false}
+  const o={nom:v.nom,date:v.date,lieu:v.lieu,debutMatin:v.debutMatin||'09:30',debutAprem:v.debutAprem||'13:30',pts:{v:+v.pv,n:+v.pn,d:+v.pd}};
+  if(id){Object.assign(T,o)}else{Object.assign(T,o,{id:uid(),cats:{}});S.tournois.unshift(T);U.tId=T.id;U.tCat='general'}
+  T_CATS.forEach(k=>{if(v.cats.includes(k)){if(!T.cats[k])T.cats[k]=newCatCfg(k);T.cats[k].actif=true}else if(T.cats[k])T.cats[k].actif=false})})}
+function viewTGeneral(){const T=curT();const cs=T_CATS.filter(k=>T.cats[k]&&T.cats[k].actif);
+ return`<div class="grid g2"><div class="card"><h3>Paramètres</h3><table><tbody><tr><td>Date</td><td><b>${fdl(T.date)}</b></td></tr><tr><td>Lieu</td><td>${esc(T.lieu)}</td></tr><tr><td>Brassage (matin)</td><td>à partir de ${T.debutMatin}</td></tr><tr><td>Classement (après-midi)</td><td>à partir de ${T.debutAprem}</td></tr><tr><td>Barème</td><td>V ${T.pts.v} · N ${T.pts.n} · D ${T.pts.d}</td></tr></tbody></table>
+ <div style="display:flex;gap:6px;margin-top:12px"><button class="btn ghost" onclick="tForm('${T.id}')">✏️ Modifier</button><button class="btn danger" onclick="delTournoi()">Supprimer le tournoi</button></div></div>
+ <div class="card"><h3>Avancement</h3><table><thead><tr><th>Cat.</th><th>Équipes</th><th>Brassage</th><th>Classement</th></tr></thead><tbody>${cs.map(k=>{const c=T.cats[k];const pr=ph=>{if(!c[ph])return'—';const m=c[ph].poules.flatMap(p=>p.matchs);return`${m.filter(x=>played(x)).length}/${m.length} matchs`};return`<tr style="cursor:pointer" onclick="U.tCat='${k}';U.tStep=autoStep(curT().cats['${k}']);render()"><td><b>${k}</b></td><td>${c.equipes.length}</td><td>${pr('brassage')}</td><td>${pr('classement')}</td></tr>`}).join('')}</tbody></table>
+ <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn dark" onclick="printAllPlanning()">🖨 Planning complet de la journée</button><button class="btn" onclick="printAllResults()">🖨 Palmarès toutes catégories</button></div></div></div>
+ <div class="card" style="margin-top:16px"><h3>Palmarès</h3><div class="grid g3">${cs.map(k=>{const r=finalRanking(T.cats[k]);return`<div><h4 style="margin:0 0 6px">${k}</h4>${r?`<table class="podium"><tbody>${r.slice(0,3).map((x,i)=>`<tr><td>${['🥇','🥈','🥉'][i]}</td><td>${tName(T.cats[k],x.id)}</td></tr>`).join('')}</tbody></table>`:'<span class="muted small">En attente de la phase de classement</span>'}</div>`}).join('')}</div></div>`}
+function delTournoi(){if(!confirm('Supprimer définitivement ce tournoi ?'))return;S.tournois=S.tournois.filter(t=>t.id!==U.tId);U.tId=null;save();render()}
+function viewTCat(){const c=curC();const steps=[['equipes','1. Équipes & réglages',true],['brassage','2. Brassage (matin)',!!c.brassage],['classement','3. Classement (après-midi)',!!c.brassage],['resultats','4. Classement final',!!c.classement]];
+ if(!steps.find(s=>s[0]===U.tStep&&s[2]))U.tStep='equipes';
+ return`<div class="steps">${steps.map(([k,l,ok])=>`<button class="${U.tStep===k?'on':''}" ${ok?'':'disabled'} onclick="U.tStep='${k}';render()">${l}</button>`).join('')}</div>
+ ${({equipes:viewTeams,brassage:()=>viewPhase('brassage'),classement:viewClassementStep,resultats:viewResults})[U.tStep]()}`}
+function viewTeams(){const c=curC(),T=curT(),n=c.equipes.length;
+ const sizes=n&&c.nbPoules?Array.from({length:c.nbPoules},(_,i)=>Math.floor(n/c.nbPoules)+(i<n%c.nbPoules?1:0)):[];
+ const nbM=sizes.reduce((a,s)=>a+s*(s-1)/2,0);const slots=Math.ceil(nbM/Math.max(1,c.nbTerrains));
+ return`<div class="grid g2"><div class="card"><h3>Équipes ${U.tCat} (${n})</h3>
+ <p class="small muted" style="margin-top:0">L’ordre de la liste sert de tête de série : les équipes sont réparties en « serpentin » dans les poules (1 → A, 2 → B, …) pour équilibrer le brassage. Évitez de placer deux équipes du même club en tête.</p>
+ <textarea id="teamsAdd" rows="4" style="width:100%" placeholder="Une équipe par ligne, ex. :&#10;Oyonnax 1&#10;Bourg-en-Bresse&#10;Annecy"></textarea>
+ <div style="display:flex;gap:6px;margin:8px 0 12px"><button class="btn" onclick="addTeams()">+ Ajouter</button>${n?`<button class="btn ghost" onclick="shuffleTeams()">🔀 Tirage au sort</button>`:''}</div>
+ ${n?`<ol class="team-list">${c.equipes.map((e,i)=>`<li><span>${esc(e.nom)}</span><button class="icon-btn" onclick="teamAct(${i},'up')">⬆</button><button class="icon-btn" onclick="teamAct(${i},'down')">⬇</button><button class="icon-btn" onclick="teamAct(${i},'ren')">✏️</button><button class="icon-btn" onclick="teamAct(${i},'del')">🗑</button></li>`).join('')}</ol>`:''}</div>
+ <div class="card"><h3>Réglages de la catégorie</h3><div class="grid g2">
+ <label class="f">Nombre de poules (brassage)<input type="number" min="1" max="${Math.max(1,Math.floor(n/2))}" value="${c.nbPoules}" onchange="tCfg('nbPoules',this.value)"></label>
+ <label class="f">Terrains disponibles<input type="number" min="1" value="${c.nbTerrains}" onchange="tCfg('nbTerrains',this.value)"></label>
+ <label class="f">N° du premier terrain<input type="number" min="1" value="${c.terrainDebut}" onchange="tCfg('terrainDebut',this.value)"></label>
+ <label class="f">Durée d’un match (min)<input type="number" min="1" value="${c.duree}" onchange="tCfg('duree',this.value)"></label>
+ <label class="f">Rotation entre matchs (min)<input type="number" min="0" value="${c.pause}" onchange="tCfg('pause',this.value)"></label>
+ <label class="f">Début du brassage<input type="time" value="${c.debutMatin||T.debutMatin}" onchange="tCfg('debutMatin',this.value,true)"></label></div>
+ ${n>=2?`<div class="card" style="background:#fafafa;margin:6px 0 12px"><b>Prévision :</b> ${c.nbPoules} poule(s) de ${[...new Set(sizes)].join(' ou ')} équipes · ${nbM} matchs · ~${slots} rotation(s) · fin estimée vers <b>${addMin(c.debutMatin||T.debutMatin,slots*(+c.duree+ +c.pause))}</b></div>`:''}
+ <button class="btn" ${n<2?'disabled':''} onclick="genBrassage()">⚡ Générer les poules de brassage</button>${c.brassage?'<p class="small muted">Des poules existent déjà : les régénérer effacera les scores du brassage et de l’après-midi.</p>':''}</div></div>`}
+function tCfg(k,v,str){const c=curC();c[k]=str?v:Math.max(k==='pause'?0:1,parseInt(v)||0);save();render()}
+function addTeams(){const c=curC();const l=document.getElementById('teamsAdd').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!l.length)return;l.forEach(nom=>c.equipes.push({id:uid(),nom}));
+ const maxP=Math.max(1,Math.floor(c.equipes.length/3));if(c.nbPoules>Math.floor(c.equipes.length/2))c.nbPoules=Math.max(1,Math.floor(c.equipes.length/2));
+ if(c.equipes.length>=6&&c.nbPoules<2)c.nbPoules=Math.min(maxP,Math.round(c.equipes.length/4));save();render()}
+function shuffleTeams(){const c=curC();if(!confirm('Mélanger aléatoirement l’ordre (têtes de série) ?'))return;for(let i=c.equipes.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c.equipes[i],c.equipes[j]]=[c.equipes[j],c.equipes[i]]}save();render()}
+function teamAct(i,a){const c=curC(),E=c.equipes;
+ if(a==='up'&&i>0)[E[i-1],E[i]]=[E[i],E[i-1]];else if(a==='down'&&i<E.length-1)[E[i+1],E[i]]=[E[i],E[i+1]];
+ else if(a==='ren'){const n=prompt('Nom de l’équipe',E[i].nom);if(n)E[i].nom=n.trim()}
+ else if(a==='del'){const used=[c.brassage,c.classement].some(ph=>ph&&ph.poules.some(p=>p.equipes.includes(E[i].id)));if(used&&!confirm('Cette équipe est déjà dans des poules. La supprimer effacera les poules générées. Continuer ?'))return;if(!used&&!confirm('Supprimer cette équipe ?'))return;if(used){c.brassage=null;c.classement=null}E.splice(i,1)}save();render()}
+function roundRobin(ids){const l=[...ids];if(l.length%2)l.push(null);const n=l.length,out=[];for(let r=0;r<n-1;r++){for(let i=0;i<n/2;i++){const a=l[i],b=l[n-1-i];if(a&&b)out.push({id:uid(),a:r%2?b:a,b:r%2?a:b,round:r,sa:'',sb:''})}l.splice(1,0,l.pop())}return out}
+function schedule(poules,nbT,tStart,start,duree,pause){
+ let rem=[];poules.forEach((p,pi)=>p.matchs.forEach(m=>{m.pi=pi;rem.push(m)}));rem.sort((a,b)=>a.round-b.round||a.pi-b.pi);
+ let slot=0,last=new Set();
+ while(rem.length&&slot<500){const busy=new Set(),chosen=[];
+  for(const pass of[1,2])for(const m of rem){if(chosen.length>=nbT)break;if(chosen.includes(m)||busy.has(m.a)||busy.has(m.b))continue;if(pass===1&&(last.has(m.a)||last.has(m.b)))continue;chosen.push(m);busy.add(m.a);busy.add(m.b)}
+  const used=new Set();chosen.forEach(m=>{let t=m.pi%nbT;if(used.has(t))t=[...Array(nbT).keys()].find(x=>!used.has(x));used.add(t);m.terrain=tStart+t;m.slot=slot;m.heure=addMin(start,slot*(duree+pause))});
+  rem=rem.filter(m=>!chosen.includes(m));last=busy;slot++}
+ poules.forEach(p=>p.matchs.forEach(m=>delete m.pi))}
+const hasScores=ph=>ph&&ph.poules.some(p=>p.matchs.some(played));
+const played=m=>m.sa!==''&&m.sb!==''&&m.sa!=null&&m.sb!=null;
+function genBrassage(){const c=curC(),T=curT();const n=c.equipes.length,P=Math.min(c.nbPoules,Math.floor(n/2))||1;
+ if((hasScores(c.brassage)||c.classement)&&!confirm('Régénérer les poules ? Les scores déjà saisis seront perdus.'))return;
+ const poules=Array.from({length:P},(_,i)=>({id:uid(),nom:'Poule '+String.fromCharCode(65+i),equipes:[],matchs:[]}));
+ c.equipes.forEach((e,i)=>{const r=Math.floor(i/P),k=i%P;poules[r%2===0?k:P-1-k].equipes.push(e.id)});
+ poules.forEach(p=>p.matchs=roundRobin(p.equipes));
+ schedule(poules,c.nbTerrains,c.terrainDebut,c.debutMatin||T.debutMatin,+c.duree,+c.pause);
+ c.brassage={poules,at:Date.now()};c.classement=null;c.nbGroupes=P;U.tStep='brassage';save();render();toast('Poules de brassage générées')}
+function standings(p){const T=curT();const R={};p.equipes.forEach(id=>R[id]={id,j:0,v:0,n:0,d:0,pp:0,pc:0,pts:0});
+ p.matchs.forEach(m=>{if(!played(m)||!R[m.a]||!R[m.b])return;const a=R[m.a],b=R[m.b],sa=+m.sa,sb=+m.sb;a.j++;b.j++;a.pp+=sa;a.pc+=sb;b.pp+=sb;b.pc+=sa;
+  if(sa>sb){a.v++;b.d++;a.pts+=T.pts.v;b.pts+=T.pts.d}else if(sa<sb){b.v++;a.d++;b.pts+=T.pts.v;a.pts+=T.pts.d}else{a.n++;b.n++;a.pts+=T.pts.n;b.pts+=T.pts.n}});
+ const h2h=(x,y)=>{const m=p.matchs.find(m=>played(m)&&((m.a===x.id&&m.b===y.id)||(m.a===y.id&&m.b===x.id)));if(!m)return 0;const sx=m.a===x.id?+m.sa:+m.sb,sy=m.a===x.id?+m.sb:+m.sa;return sy-sx};
+ return Object.values(R).sort((x,y)=>y.pts-x.pts||(y.pp-y.pc)-(x.pp-x.pc)||y.pp-x.pp||h2h(x,y))}
+function standTable(p,c,key){const st=standings(p);return`<table class="stand"><thead><tr><th>#</th><th>Équipe</th><th>J</th><th>V</th><th>N</th><th>D</th><th>+</th><th>−</th><th>Diff</th><th>Pts</th></tr></thead><tbody>
+ ${st.map((r,i)=>`<tr class="${key==='brassage'&&i===0?'q':''}"><td>${i+1}</td><td><b>${tName(c,r.id)}</b></td><td>${r.j}</td><td>${r.v}</td><td>${r.n}</td><td>${r.d}</td><td>${r.pp}</td><td>${r.pc}</td><td>${r.pp-r.pc>0?'+':''}${r.pp-r.pc}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table>`}
+function viewPhase(key){const c=curC();const ph=c[key];const all=ph.poules.flatMap(p=>p.matchs);const done=all.filter(played).length;
+ return`<div class="bar"><h2>${key==='brassage'?'Phase de brassage — matin':'Phase de classement — après-midi'}</h2><span class="badge" id="prog-${key}">${done}/${all.length} matchs joués</span><div class="spacer"></div>
+ <button class="btn ghost" onclick="printPlanning('${key}',false)">🖨 Planning terrains</button><button class="btn ghost" onclick="printPlanning('${key}',true)">🖨 Feuilles de poules</button>
+ ${key==='brassage'?`<button class="btn" onclick="U.tStep='classement';render()">Phase de classement ▶</button>`:`<button class="btn ghost" onclick="regenClassement()">↺ Recomposer</button><button class="btn" onclick="U.tStep='resultats';render()">Classement final ▶</button>`}</div>
+ <div class="poules">${ph.poules.map((p,pi)=>`<div class="card poule"><h3>${key==='classement'?'🏅 ':''}${esc(p.nom)}<span class="badge">${p.equipes.length} équipes</span></h3>
+ <table class="matchs"><tbody>${[...p.matchs].sort((a,b)=>a.slot-b.slot).map(m=>`<tr><td class="muted small">${m.heure}</td><td class="small"><span class="badge">T${m.terrain}</span></td><td class="tm r">${tName(c,m.a)}</td>
+ <td style="white-space:nowrap"><input class="score ${played(m)&&+m.sa>+m.sb?'w':''}" type="number" min="0" inputmode="numeric" value="${m.sa??''}" onchange="setScore('${key}',${pi},'${m.id}','sa',this)"> – <input class="score ${played(m)&&+m.sb>+m.sa?'w':''}" type="number" min="0" inputmode="numeric" value="${m.sb??''}" onchange="setScore('${key}',${pi},'${m.id}','sb',this)"></td><td class="tm">${tName(c,m.b)}</td></tr>`).join('')}</tbody></table>
+ <div id="st-${key}-${pi}" style="margin-top:10px">${standTable(p,c,key)}</div></div>`).join('')}</div>
+ ${key==='classement'?`<div class="card" style="margin-top:16px"><h3>Classement final provisoire</h3><div id="final-live">${finalTable(c)}</div></div>`:''}`}
+function setScore(key,pi,mid,f,el){const c=curC();const p=c[key].poules[pi];const m=p.matchs.find(x=>x.id===mid);m[f]=el.value===''?'':Math.max(0,parseInt(el.value)||0);
+ save();document.getElementById(`st-${key}-${pi}`).innerHTML=standTable(p,c,key);
+ const ins=el.parentNode.querySelectorAll('input');ins[0].classList.toggle('w',played(m)&&+m.sa>+m.sb);ins[1].classList.toggle('w',played(m)&&+m.sb>+m.sa);
+ const all=c[key].poules.flatMap(p=>p.matchs);document.getElementById('prog-'+key).textContent=`${all.filter(played).length}/${all.length} matchs joués`;
+ if(key==='classement')document.getElementById('final-live').innerHTML=finalTable(c)}
+function seeding(c){const rows=[];c.brassage.poules.forEach(p=>standings(p).forEach((r,i)=>rows.push({...r,pos:i+1,poule:p.nom,avg:r.j?r.pts/r.j:0,davg:r.j?(r.pp-r.pc)/r.j:0})));
+ return rows.sort((a,b)=>a.pos-b.pos||b.avg-a.avg||b.davg-a.davg||b.pp-a.pp)}
+function groupSizes(n,g){return Array.from({length:g},(_,i)=>Math.floor(n/g)+(i<n%g?1:0))}
+function viewClassementStep(){const c=curC();if(c.classement)return viewPhase('classement');
+ const ph=c.brassage;const all=ph.poules.flatMap(p=>p.matchs);const missing=all.filter(m=>!played(m)).length;
+ const sd=seeding(c);const n=sd.length;const g=Math.min(Math.max(1,c.nbGroupes||1),Math.floor(n/2)||1);const sizes=groupSizes(n,g);
+ const names=(c.groupNames||'').split(',').map(s=>s.trim()).filter(Boolean);const nm=i=>names[i]||LEVEL_NAMES[i]||'Niveau '+(i+1);
+ let k=0;const lvl=sd.map(()=>0);sizes.forEach((s,gi)=>{for(let j=0;j<s;j++)lvl[k++]=gi});
+ const ms=sizes.reduce((a,s)=>a+s*(s-1)/2,0);
+ return`<div class="bar"><h2>Composition de la phase de classement</h2></div>
+ ${missing?`<div class="card" style="background:#fff7ed;border-color:#fed7aa;margin-bottom:14px">⚠️ ${missing} match(s) du brassage sans score. Le classement ci-dessous est provisoire.</div>`:''}
+ <div class="grid g2"><div class="card"><h3>Réglages</h3>
+ <label class="f">Nombre de poules de niveau<input type="number" min="1" max="${Math.floor(n/2)}" value="${g}" onchange="curC().nbGroupes=Math.max(1,parseInt(this.value)||1);save();render()"></label>
+ <label class="f">Noms des poules (séparés par des virgules)<input type="text" value="${esc(c.groupNames||sizes.map((_,i)=>nm(i)).join(', '))}" onchange="curC().groupNames=this.value;save();render()"></label>
+ <label class="f">Début de la phase de classement<input type="time" value="${c.debutAprem||curT().debutAprem}" onchange="curC().debutAprem=this.value;save()"></label>
+ <p class="small muted">Principe : toutes les équipes sont classées selon leur place dans leur poule du matin (les 1ers, puis les 2es…), départagées par la moyenne de points puis de différence par match. Elles sont ensuite réparties par niveau : ${sizes.map((s,i)=>`<b>${esc(nm(i))}</b> (${s})`).join(', ')} — ${ms} matchs.</p>
+ <button class="btn" onclick="genClassement()">⚡ Générer la phase de classement</button></div>
+ <div class="card"><h3>Classement à l’issue du brassage</h3><table class="stand"><thead><tr><th>Rang</th><th>Équipe</th><th>Poule</th><th>Place</th><th>Pts</th><th>Diff</th><th>→ Niveau</th></tr></thead><tbody>
+ ${sd.map((r,i)=>`<tr><td>${i+1}</td><td><b>${tName(c,r.id)}</b></td><td>${esc(r.poule)}</td><td>${r.pos}</td><td>${r.pts}</td><td>${r.pp-r.pc}</td><td class="lvl">${esc(nm(lvl[i]))}</td></tr>`).join('')}</tbody></table></div></div>`}
+function genClassement(){const c=curC(),T=curT();const sd=seeding(c);const n=sd.length;const g=Math.min(Math.max(1,c.nbGroupes||1),Math.floor(n/2)||1);const sizes=groupSizes(n,g);
+ const names=(c.groupNames||'').split(',').map(s=>s.trim()).filter(Boolean);
+ let k=0;const poules=sizes.map((s,i)=>{const eq=sd.slice(k,k+s).map(r=>r.id);k+=s;return{id:uid(),nom:names[i]||LEVEL_NAMES[i]||'Niveau '+(i+1),equipes:eq,matchs:roundRobin(eq)}});
+ schedule(poules,c.nbTerrains,c.terrainDebut,c.debutAprem||T.debutAprem,+c.duree,+c.pause);
+ c.classement={poules,at:Date.now()};save();render();toast('Phase de classement générée')}
+function regenClassement(){const c=curC();if(hasScores(c.classement)&&!confirm('Recomposer la phase de classement ? Les scores de l’après-midi seront perdus.'))return;c.classement=null;save();render()}
+function finalRanking(c){if(!c||!c.classement)return null;const out=[];c.classement.poules.forEach(p=>standings(p).forEach(r=>out.push({...r,niveau:p.nom})));return out}
+function finalTable(c){const r=finalRanking(c);if(!r)return'';return`<table class="stand podium"><thead><tr><th>Place</th><th>Équipe</th><th>Niveau</th><th>J</th><th>V</th><th>N</th><th>D</th><th>Diff</th><th>Pts</th></tr></thead><tbody>${r.map((x,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td><b>${tName(c,x.id)}</b></td><td>${esc(x.niveau)}</td><td>${x.j}</td><td>${x.v}</td><td>${x.n}</td><td>${x.d}</td><td>${x.pp-x.pc}</td><td><b>${x.pts}</b></td></tr>`).join('')}</tbody></table>`}
+function viewResults(){const c=curC();const all=c.classement.poules.flatMap(p=>p.matchs);const missing=all.filter(m=>!played(m)).length;
+ return`<div class="bar"><h2>Classement final ${U.tCat}</h2>${missing?`<span class="badge" style="background:#fff7ed">⚠️ ${missing} match(s) restant(s)</span>`:'<span class="badge" style="background:#dcfce7">✔ Terminé</span>'}<div class="spacer"></div><button class="btn" onclick="printHTML('<h2>${esc(curT().nom)} — Classement final ${U.tCat}</h2>'+finalTable(curC()))">🖨 Imprimer</button></div>
+ <div class="card">${finalTable(c)}</div>`}
+function planningRows(c,key){return c[key].poules.flatMap(p=>p.matchs.map(m=>({...m,poule:p.nom}))).sort((a,b)=>a.slot-b.slot||a.terrain-b.terrain)}
+function planningTable(c,key,cat){const rows=planningRows(c,key);return`<table border="1" style="border-collapse:collapse;width:100%"><thead><tr><th>Heure</th><th>Terrain</th><th>Poule</th><th>Équipe A</th><th>Score</th><th>Équipe B</th></tr></thead><tbody>${rows.map(m=>`<tr><td>${m.heure}</td><td>T${m.terrain}</td><td>${esc(m.poule)}</td><td>${tName(c,m.a)}</td><td style="text-align:center;width:90px">${played(m)?m.sa+' – '+m.sb:'&nbsp;&nbsp;&nbsp;–&nbsp;&nbsp;&nbsp;'}</td><td>${tName(c,m.b)}</td></tr>`).join('')}</tbody></table>`}
+function printPlanning(key,byPoule){const c=curC(),T=curT();const title=`<h2>${esc(T.nom)} — ${U.tCat} — ${key==='brassage'?'Brassage (matin)':'Classement (après-midi)'}</h2>`;
+ if(!byPoule)return printHTML(title+planningTable(c,key));
+ printHTML(title+c[key].poules.map(p=>`<div style="break-inside:avoid;margin-bottom:18px"><h3>${esc(p.nom)}</h3><table border="1" style="border-collapse:collapse;width:100%"><thead><tr><th>Heure</th><th>Terrain</th><th>Équipe A</th><th>Score</th><th>Équipe B</th></tr></thead><tbody>${[...p.matchs].sort((a,b)=>a.slot-b.slot).map(m=>`<tr><td>${m.heure}</td><td>T${m.terrain}</td><td>${tName(c,m.a)}</td><td style="width:90px"></td><td>${tName(c,m.b)}</td></tr>`).join('')}</tbody></table>
+ <table border="1" style="border-collapse:collapse;width:100%;margin-top:6px"><thead><tr><th>Équipe</th><th>J</th><th>V</th><th>N</th><th>D</th><th>+</th><th>−</th><th>Pts</th><th>Place</th></tr></thead><tbody>${p.equipes.map(id=>`<tr><td>${tName(c,id)}</td>${'<td style="width:40px"></td>'.repeat(8)}</tr>`).join('')}</tbody></table></div>`).join(''))}
+function printAllPlanning(){const T=curT();const cs=T_CATS.filter(k=>T.cats[k]&&T.cats[k].actif);let h=`<h2>${esc(T.nom)} — Planning de la journée</h2>`;
+ cs.forEach(k=>{const c=T.cats[k];['brassage','classement'].forEach(ph=>{if(c[ph])h+=`<h3 style="margin-top:16px">${k} — ${ph==='brassage'?'Brassage (matin)':'Classement (après-midi)'}</h3>`+planningTable(c,ph)})});printHTML(h)}
+function printAllResults(){const T=curT();const cs=T_CATS.filter(k=>T.cats[k]&&T.cats[k].actif);printHTML(`<h2>${esc(T.nom)} — Palmarès</h2>`+cs.map(k=>`<h3>${k}</h3>${finalTable(T.cats[k])||'<p>Phase de classement non jouée.</p>'}`).join(''))}
+
+/* ================== Démarrage ================== */
+(async()=>{
+ const C=window.EDR_CONFIG||{};
+ if(!C.url||!C.anonKey||!window.supabase)return authView('setup');
+ const recovering=/type=recovery/.test(location.hash);
+ sb=window.supabase.createClient(C.url,C.anonKey);
+ sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')authView('newpass')});
+ authView('loading');
+ const {data:{session}}=await sb.auth.getSession();
+ if(recovering&&session)return authView('newpass');
+ if(!session)return authView('login');
+ enter(session.user);
+})();
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
