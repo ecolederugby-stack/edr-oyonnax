@@ -26,9 +26,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .side-foot{padding:12px;border-top:1px solid #2a2a2a;font-size:12px}
 .side-foot label{display:block;opacity:.7;margin-bottom:4px}
 .side-foot select{width:100%;background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:6px}
-.side-foot .row{display:flex;gap:6px;margin-top:8px}
-.side-foot button{flex:1;background:#222;color:#ddd;border:1px solid #444;border-radius:6px;padding:6px;cursor:pointer;font-size:12px}
-.side-foot button:hover{background:#333}
 main{min-width:0}
 .page-h{background:#fff;border-bottom:1px solid var(--line);padding:18px 28px 0}
 .page-h h1{margin:0 0 12px;font-size:24px}
@@ -61,7 +58,7 @@ main{min-width:0}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#f4f4f5;color:#3f3f46;white-space:nowrap}
 .badge.t{color:#fff}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -84,6 +81,35 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted
 .plan-month{margin-bottom:18px}
 .plan-month h3{margin:0 0 6px;font-size:15px;text-transform:capitalize;color:var(--red)}
 .plan-tbl td{padding:5px 6px}
+.plan-tbl td:first-child{white-space:nowrap}
+.plan-month{overflow-x:auto}
+.plan-tbl td:nth-child(4) input{min-width:170px}
+.plan-tbl tr.now td{background:#fff5f6}
+.plan-tbl tr.now td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.cal-layout{display:grid;gap:14px;grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr)}
+.bar input[type=search]{flex:0 1 220px;min-width:0}
+.umenu{position:relative}
+.ubtn{width:100%;display:flex;align-items:center;gap:8px;background:#222;border:1px solid #3a3a3a;color:#fff;border-radius:8px;padding:7px 9px;cursor:pointer;text-align:left}
+.ubtn:hover{background:#2c2c2c}
+.ubtn .av{width:28px;height:28px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800;flex:none}
+.ubtn .un{flex:1;min-width:0}
+.ubtn .un b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubtn .un small{font-size:11px;opacity:.7}
+.umenu .pop{display:none;position:absolute;left:0;min-width:250px;bottom:calc(100% + 6px);background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:6px;z-index:30}
+.umenu .pop.open{display:block}
+.umenu .pop button{display:block;width:100%;white-space:nowrap;text-align:left;background:none;border:0;padding:9px 10px;border-radius:7px;cursor:pointer;font-size:14px;color:var(--ink)}
+.umenu .pop button:hover{background:#f4f4f5}
+.umenu .psep{height:1px;background:var(--line);margin:4px 0}
+.fthumb{aspect-ratio:360/224;background:#f4f4f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;border-bottom:1px solid var(--line)}
+.fthumb span{font-size:44px}
+.fthumb small{font-size:12px;color:var(--muted);max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fthumb img{width:100%;height:100%;object-fit:cover}
+.att{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0 6px 6px 0;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;cursor:pointer}
+.att:hover{background:#f4f4f5}
+.dests{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dests label{display:flex;align-items:center;gap:6px;border:1px solid #d4d4d8;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700;background:#fff}
+.dests label:has(input:checked){background:var(--black);color:#fff;border-color:var(--black)}
+.dests input{accent-color:var(--red)}
 .plan-tbl input[type=text],.plan-tbl select{width:100%;padding:5px 7px}
 .plan-tbl select.th{border-left:6px solid #d4d4d8}
 .plan-tbl tr.off td{background:#f4f4f5;color:#a1a1aa}
@@ -159,7 +185,7 @@ canvas.schema{width:100%;height:auto;border-radius:8px;display:block;touch-actio
 .steps button:last-child{border-radius:0 8px 8px 0}
 .steps button.on{background:var(--black);color:#fff;border-color:var(--black)}
 .steps button:disabled{color:#bbb;cursor:not-allowed}
-.poules{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.poules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px}
 .poule h3{display:flex;align-items:center;gap:8px}
 .poule h3 .badge{margin-left:auto}
 .matchs td{padding:4px 5px;font-size:14px;border-bottom:1px dashed var(--line)}
@@ -192,8 +218,8 @@ canvas.schema{width:100%;height:auto;border-radius:8px;display:block;touch-actio
 .mf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:#fafafa;border-radius:0 0 12px 12px}
 .video{position:relative;padding-top:56.25%}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;background:#000}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--black);color:#fff;padding:10px 18px;border-radius:8px;transition:.25s;z-index:60;font-weight:600}
-#toast.show{transform:translateX(-50%) translateY(0)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--black);color:#fff;padding:10px 18px;border-radius:8px;transition:.25s;z-index:60;font-weight:600;opacity:0;visibility:hidden;max-width:calc(100vw - 32px)}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 #toast.err{background:#b91c1c}
 details.cr{background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}
 details.cr summary{padding:10px 12px;cursor:pointer;font-weight:600}
@@ -214,15 +240,26 @@ details.cr .in{padding:0 12px 12px}
 #refresh{position:fixed;top:14px;right:18px;z-index:40;display:none}
 #refresh.on{display:block}
 @media (max-width:900px){
- .app{grid-template-columns:1fr}
+ .app{grid-template-columns:minmax(0,1fr)}
+ .sidebar,main{min-width:0}
  .sidebar{position:static;height:auto}
  .nav{display:flex;overflow-x:auto;padding:6px}
  .nav button{width:auto;flex:none;margin-right:4px}
  .nav button small,.nav .sep{display:none}
  .side-foot{display:flex;gap:8px;align-items:center}
  .side-foot label{display:none}
- .side-foot .row{margin:0}
+ .side-foot select{width:auto;flex:none}
+ .who{flex:1;margin:0;padding:0;border:0;min-width:0}
+ .umenu .pop{top:calc(100% + 6px);bottom:auto;left:auto;right:0;min-width:240px}
+ .sync{display:none}
+ .card{overflow-x:auto}
+ .plan-tbl{min-width:640px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto}
+ .tabs button{white-space:nowrap}
+ .cal-layout{grid-template-columns:1fr!important}
+ .cal .dc{min-height:64px}
  .ex-body,.g2,.g3{grid-template-columns:1fr}
+ .grid>*{grid-column:auto!important}
  .content{padding:16px}
  .page-h{padding:14px 16px 0}
  .poules{grid-template-columns:1fr}
@@ -294,6 +331,9 @@ const fdl=s=>s?parseISO(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numer
 const addMin=(hhmm,min)=>{const[h,m]=(hhmm||'09:00').split(':').map(Number);const t=h*60+m+min;return`${pad(Math.floor(t/60)%24)}:${pad(t%60)}`};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const defaultSeason=()=>{const d=new Date();return d.getMonth()>=6?d.getFullYear():d.getFullYear()-1};
+const sCats=s=>(s.cats&&s.cats.length)?s.cats:(s.sector?[s.sector]:[]);
+const canEdit=s=>isBureau()||sCats(s).includes(U.sector);
+const catOrder=a=>[...a].sort((x,y)=>SECTORS.indexOf(x)-SECTORS.indexOf(y));
 const catMatch=(cats,sector)=>!cats||!cats.length||cats.includes('Toutes')||cats.includes(sector);
 function toast(msg,err){const t=document.getElementById('toast');t.textContent=msg;t.className='show'+(err?' err':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='',2600)}
 async function uploadFile(file){if(file.size>50e6)throw new Error('fichier trop volumineux (50 Mo max). Utilisez plutôt un lien (YouTube, Drive…)');toast('Envoi du fichier…');
@@ -325,10 +365,11 @@ function fromRecords(recs){const st=DEF(),tc=[];
  return st}
 function setSync(t,err){const e=document.getElementById('sync');if(e){e.textContent=t;e.style.color=err?'#fca5a5':''}}
 function save(){clearTimeout(syncTimer);setSync('⟳ Enregistrement…');syncTimer=setTimeout(()=>{syncTimer=null;sync()},400)}
-async function sync(){if(!sb)return;if(syncing){syncAgain=true;return}syncing=true;
+const writable=k=>isBureau()||k.startsWith('seance:');
+async function sync(){if(!sb||!ME)return;if(syncing){syncAgain=true;return}syncing=true;
  try{const cur=toRecords(S),ups=[],dels=[];
-  cur.forEach((r,k)=>{const j=JSON.stringify(r.data);if(shadow.get(k)!==j)ups.push({row:{id:k,coll:r.coll,data:r.data,updated_at:new Date().toISOString(),updated_by:ME.id},j})});
-  shadow.forEach((_,k)=>{if(!cur.has(k))dels.push(k)});
+  cur.forEach((r,k)=>{if(!writable(k))return;const j=JSON.stringify(r.data);if(shadow.get(k)!==j)ups.push({row:{id:k,coll:r.coll,data:r.data,updated_at:new Date().toISOString(),updated_by:ME.id},j})});
+  shadow.forEach((_,k)=>{if(!cur.has(k)&&writable(k))dels.push(k)});
   for(let i=0;i<ups.length;i+=200){const part=ups.slice(i,i+200);const {error}=await sb.from('items').upsert(part.map(u=>u.row));if(error)throw error;part.forEach(u=>shadow.set(u.row.id,u.j))}
   if(dels.length){const {error}=await sb.from('items').delete().in('id',dels);if(error)throw error;dels.forEach(k=>shadow.delete(k))}
   setSync('● Enregistré')}
@@ -341,7 +382,8 @@ function applyRemote(key,rec){const local=toRecords(S);const lj=local.has(key)?J
  if(lj===shadow.get(key)){if(rec)local.set(key,rec);else local.delete(key)}
  if(rec)shadow.set(key,JSON.stringify(rec.data));else shadow.delete(key);
  S=fromRecords(local);softRender()}
-const isEditing=()=>{const a=document.activeElement;return document.getElementById('modal').classList.contains('open')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||(U.tab==='seance'&&draft&&U.sector!=='Bureau')};
+const editorOpen=()=>draft&&draft.ctx===U.sector&&(U.sector==='Bureau'?(U.bTab==='seances'&&U.bsTab==='edit'):U.tab==='seance');
+const isEditing=()=>{const a=document.activeElement;return document.getElementById('modal').classList.contains('open')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||editorOpen()};
 let softT;function softRender(){clearTimeout(softT);softT=setTimeout(()=>{if(isEditing()){remoteDirty=true;document.getElementById('refresh').classList.add('on')}else render()},250)}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(remoteDirty&&!isEditing())render()},300));
 function subscribe(){sb.channel('items-live').on('postgres_changes',{event:'*',schema:'public',table:'items'},p=>{if(p.eventType==='DELETE'){if(p.old&&p.old.id)applyRemote(p.old.id,null)}else applyRemote(p.new.id,{coll:p.new.coll,data:p.new.data})}).subscribe()}
@@ -351,9 +393,12 @@ function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReade
  const cur=toRecords(S);toRecords(Object.assign(DEF(),d,{formation:Object.assign(DEF().formation,d.formation)})).forEach((v,k)=>cur.set(k,v));S=fromRecords(cur);save();render();toast('Données importées')}catch(e){toast('Fichier de sauvegarde invalide',true)}inp.value=''};r.readAsText(f)}
 
 /* ================== État de navigation ================== */
-const U={sector:'M8',tab:'plan',season:defaultSeason(),libTheme:'all',libSearch:'',libAll:false,docSearch:'',docCat:'all',bTab:'formation',fTab:'calendrier',calMonth:today().slice(0,7),tId:null,tCat:'general',tStep:'equipes',entEdu:'all',pointCat:'all'};
+const U={sector:'M8',tab:'plan',season:defaultSeason(),libTheme:'all',libSearch:'',libAll:false,docSearch:'',docCat:'all',bTab:'plan',bsTab:'biblio',planCat:'M8',libCat:'all',fTab:'calendrier',calMonth:today().slice(0,7),tId:null,tCat:'general',tStep:'equipes',entEdu:'all',pointCat:'all'};
 let draft=null;const editors={};let hooks=[];
 const afterRender=f=>hooks.push(f);
+function toggleUMenu(e){e.stopPropagation();document.getElementById('upop').classList.toggle('open')}
+function closeUMenu(){const p=document.getElementById('upop');if(p)p.classList.remove('open')}
+document.addEventListener('click',e=>{if(!e.target.closest('.umenu'))closeUMenu()});
 function go(s){U.sector=s;render();window.scrollTo(0,0)}
 function setTab(t){U.tab=t;render()}
 
@@ -368,7 +413,7 @@ function modal(title,body,onSave,opts={}){
  const first=m.querySelector('#mform input:not([type=checkbox]),#mform textarea');if(first&&onSave)setTimeout(()=>first.focus(),30);
 }
 function closeModal(){const m=document.getElementById('modal');m.classList.remove('open');m.innerHTML=''}
-function formData(f){const o={};for(const el of f.elements){if(!el.name)continue;if(el.type==='checkbox'){if(el.name.endsWith('[]')){const k=el.name.slice(0,-2);o[k]=o[k]||[];if(el.checked)o[k].push(el.value)}else o[el.name]=el.checked}else if(el.type==='file')o[el.name]=el.files[0]||null;else o[el.name]=el.value}return o}
+function formData(f){const o={};for(const el of f.elements){if(!el.name)continue;if(el.type==='checkbox'){if(el.name.endsWith('[]')){const k=el.name.slice(0,-2);o[k]=o[k]||[];if(el.checked)o[k].push(el.value)}else o[el.name]=el.checked}else if(el.type==='file')o[el.name]=el.multiple?[...el.files]:(el.files[0]||null);else o[el.name]=el.value}return o}
 const fIn=(label,name,val='',type='text',attrs='')=>`<label class="f">${label}<input type="${type}" name="${name}" value="${esc(val)}" ${attrs}></label>`;
 const fTa=(label,name,val='',attrs='')=>`<label class="f">${label}<textarea name="${name}" ${attrs}>${esc(val)}</textarea></label>`;
 const fSel=(label,name,opts,val='',attrs='')=>`<label class="f">${label}<select name="${name}" ${attrs}>${opts.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`}).join('')}</select></label>`;
@@ -380,39 +425,45 @@ function printHTML(html){const p=document.getElementById('print');p.innerHTML=`<
 function render(){
  remoteDirty=false;document.getElementById('refresh').classList.remove('on');
  document.getElementById('nav').innerHTML=ALL_SECTORS.filter(s=>s!=='Bureau'||isBureau()).map(s=>`${s==='Bureau'?'<div class="sep"></div>':''}<button class="${U.sector===s?'on':''}" onclick="go('${s}')"><b>${s==='Bureau'?'🗂 Bureau':'🏉 '+s}</b><small>${SECTOR_LABEL[s]}</small></button>`).join('');
- const w=document.getElementById('who');if(ME&&!w.dataset.me){w.dataset.me=1;w.innerHTML=`<b>${esc(ME.nom||ME.email)}</b>${ROLE_LABEL[ME.role]}<div class="sync" id="sync">● Enregistré</div><div class="row"><button onclick="logout()">Déconnexion</button>${isBureau()?`<button onclick="exportData()" title="Télécharger une sauvegarde complète">⬇ Sauvegarde</button><button onclick="document.getElementById('imp').click()" title="Importer une sauvegarde">⬆ Importer</button>`:''}</div>`}
+ const w=document.getElementById('who');if(ME&&!w.dataset.me){w.dataset.me=1;w.innerHTML=`<div class="umenu"><button class="ubtn" onclick="toggleUMenu(event)" aria-haspopup="true"><span class="av">${esc((ME.nom||ME.email||'?').trim().charAt(0).toUpperCase())}</span><span class="un"><b>${esc(ME.nom||ME.email)}</b><small>${ROLE_LABEL[ME.role]}</small></span><span>▾</span></button>
+ <div class="pop" id="upop">${isBureau()?`<button onclick="closeUMenu();exportData()">💾 Télécharger une sauvegarde</button><button onclick="closeUMenu();document.getElementById('imp').click()">📥 Importer une sauvegarde</button><div class="psep"></div>`:''}<button onclick="closeUMenu();logout()">🚪 Se déconnecter</button></div></div><div class="sync" id="sync">● Enregistré</div>`}
  const sel=document.getElementById('season');sel.innerHTML=[0,1,2,3,4,5,6].map(i=>{const y=defaultSeason()-2+i;return`<option value="${y}" ${y===U.season?'selected':''}>${y}-${y+1}</option>`}).join('');
  document.getElementById('main').innerHTML=U.sector==='Bureau'?viewBureau():viewSector();
  const h=hooks;hooks=[];h.forEach(f=>f());
 }
 const TABS=[['plan','📅 Planification'],['seance','✏️ Créer une séance'],['biblio','📚 Bibliothèque'],['docs','📄 Documents officiels'],['formation','🎓 Formation interne']];
 function viewSector(){
- const v={plan:viewPlan,seance:viewSeance,biblio:viewBiblio,docs:()=>viewDocs(false),formation:viewFormReader}[U.tab]||viewPlan;
+ const v={plan:()=>viewPlan(false),seance:viewSeance,biblio:viewBiblio,docs:()=>viewDocs(false),formation:viewFormReader}[U.tab]||viewPlan;
  return`<header class="page-h"><h1>${U.sector==='Baby'?'Baby rugby':U.sector}<span>${SECTOR_LABEL[U.sector]}</span></h1>
  <nav class="tabs">${TABS.map(([k,l])=>`<button class="${U.tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join('')}</nav></header>
  <section class="content">${v()}</section>`}
 
 /* ================== PLANIFICATION ================== */
-function planOf(){const k=U.sector+'|'+U.season;return S.plans[k]||(S.plans[k]={cycles:[],weeks:{}})}
+function planGet(cat){return S.plans[cat+'|'+U.season]||{cycles:[],weeks:{}}}
+function planOf(){const k=U.planCat+'|'+U.season;return S.plans[k]||(S.plans[k]={cycles:[],weeks:{}})}
 function seasonWeeks(y){const d=new Date(y,8,1);d.setDate(d.getDate()-((d.getDay()+6)%7));const end=new Date(y+1,5,30);const w=[];while(d<=end){w.push(iso(d));d.setDate(d.getDate()+7)}return w}
 function weekCycles(p,w){const s=parseISO(w),e=new Date(s);e.setDate(e.getDate()+6);return p.cycles.filter(c=>c.debut&&c.fin&&parseISO(c.debut)<=e&&parseISO(c.fin)>=s)}
 function distHTML(p){
  const cnt={};let tot=0,off=0;Object.values(p.weeks).forEach(w=>{if(w.off){off++;return}if(w.theme){cnt[w.theme]=(cnt[w.theme]||0)+1;tot++}});
  if(!tot)return`<span class="muted small">Renseignez un thème par semaine pour voir la répartition de la saison.</span>`;
  return`<div class="dist">${THEMES.filter(t=>cnt[t.k]).map(t=>`<div title="${t.k} : ${cnt[t.k]} sem." style="width:${cnt[t.k]/tot*100}%;background:${t.c}"></div>`).join('')}</div>
- <div class="chips" style="margin-top:8px">${THEMES.filter(t=>cnt[t.k]).map(t=>`<span class="small"><span class="cyc" style="background:${t.c}">${cnt[t.k]}</span> ${t.k}</span>`).join('')}<span class="small muted">· ${tot} semaines planifiées${off?` · ${off} sans entraînement`:''}</span></div>`}
-function viewPlan(){
- const p=planOf(),weeks=seasonWeeks(U.season),sea=S.seances.filter(x=>x.sector===U.sector);
- const groups=[];weeks.forEach(w=>{const th=parseISO(w);th.setDate(th.getDate()+3);let k=th.getFullYear()*12+th.getMonth();if(th.getMonth()===7)k++;let g=groups.find(g=>g.k===k);if(!g)groups.push(g={k,label:MONTHS[k%12]+' '+Math.floor(k/12),weeks:[]});g.weeks.push(w)});
+ <div class="chips" style="margin-top:8px">${THEMES.filter(t=>cnt[t.k]).map(t=>`<span class="small"><span class="cyc" style="background:${t.c}">${cnt[t.k]}</span> ${t.k}</span>`).join('')}<span class="small muted">· ${tot} semaine${tot>1?'s':''} planifiée${tot>1?'s':''}${off?` · ${off} sans entraînement`:''}</span></div>`}
+function viewPlanBureau(){return`<div class="bar"><h2>Planification des catégories</h2><span class="muted small">Ce que vous saisissez ici apparaît dans l’onglet « Planification » de la catégorie, en lecture seule.</span></div>
+ <div class="chips" style="margin-bottom:16px">${SECTORS.map(c=>{const n=Object.values(planGet(c).weeks).filter(w=>w.theme||w.objectif).length;return`<button class="chip ${U.planCat===c?'on':''}" onclick="U.planCat='${c}';render()">${c} <small>${n} sem.</small></button>`}).join('')}</div>${viewPlan(true)}`}
+function viewPlan(admin){
+ const cat=admin?U.planCat:U.sector;
+ const p=planGet(cat),weeks=seasonWeeks(U.season),sea=S.seances.filter(x=>sCats(x).includes(cat));
+ const groups=[];weeks.forEach(w=>{const th=parseISO(w);th.setDate(th.getDate()+3);let k=th.getFullYear()*12+th.getMonth();if(th.getMonth()===7)k++;if(th.getMonth()===6)k--;let g=groups.find(g=>g.k===k);if(!g)groups.push(g={k,label:MONTHS[k%12]+' '+Math.floor(k/12),weeks:[]});g.weeks.push(w)});
  const cycles=[...p.cycles].sort((a,b)=>(a.debut||'').localeCompare(b.debut||''));
- return`<div class="bar"><h2>Planification annuelle ${U.season}-${U.season+1}</h2><div class="spacer"></div>
+ if(!admin)return viewPlanRead(cat,p,groups,cycles);
+ return`<div class="bar"><h2>${cat} — saison ${U.season}-${U.season+1}</h2><div class="spacer"></div>
   <button class="btn ghost no-print" onclick="window.print()">🖨 Imprimer</button><button class="btn no-print" onclick="cycleForm()">+ Nouveau cycle</button></div>
  <div class="grid g2" style="margin-bottom:18px">
   <div class="card"><h3>Cycles de la saison</h3>${cycles.length?cycles.map(c=>`<div class="cycle-card card" style="border-left-color:${c.couleur||'#999'};margin-bottom:8px"><div style="display:flex;gap:8px;align-items:center"><b style="flex:1">${esc(c.titre)}</b><span class="small muted">${fd(c.debut)} → ${fd(c.fin)}</span><button class="icon-btn no-print" onclick="cycleForm('${c.id}')">✏️</button><button class="icon-btn no-print" onclick="delCycle('${c.id}')">🗑</button></div>${c.theme?`<span class="badge t" style="background:${themeColor(c.theme)}">${esc(c.theme)}</span>`:''}${c.objectifs?`<div class="small pre" style="margin-top:4px">${nl(c.objectifs)}</div>`:''}</div>`).join(''):`<p class="muted small">Découpez la saison en cycles (ex. : « Cycle 1 – Accueil & motricité », septembre → Toussaint).</p>`}</div>
   <div class="card"><h3>Répartition des thèmes</h3><div id="plan-dist">${distHTML(p)}</div>
    <p class="small muted" style="margin-bottom:0">Pour chaque semaine : choisissez le thème dominant, écrivez l’objectif et reliez une séance de la bibliothèque. Cochez « Off » pour les vacances / semaines sans entraînement.</p></div>
  </div>
- ${groups.map(g=>`<div class="plan-month card"><h3>${g.label}</h3><table class="plan-tbl"><thead><tr><th style="width:120px">Semaine</th><th style="width:150px">Cycle</th><th style="width:190px">Thème</th><th>Objectif de la semaine</th><th style="width:220px">Séance liée</th><th style="width:44px">Off</th></tr></thead><tbody>
+ ${groups.map(g=>`<div class="plan-month card"><h3>${g.label}</h3><table class="plan-tbl"><thead><tr><th style="width:110px">Semaine</th><th style="width:120px">Cycle</th><th style="width:170px">Thème</th><th>Objectif de la semaine</th><th style="width:200px">Séance liée</th><th style="width:44px">Off</th></tr></thead><tbody>
   ${g.weeks.map(w=>{const d=p.weeks[w]||{};return`<tr class="${d.off?'off':''}" id="wk-${w}"><td>Sem. du <b>${fd(w).slice(0,5)}</b></td>
   <td>${weekCycles(p,w).map(c=>`<span class="cyc" style="background:${c.couleur||'#777'}">${esc(c.titre)}</span>`).join('')}</td>
   <td><select class="th" style="border-left-color:${themeColor(d.theme)}" onchange="planSet('${w}','theme',this.value,this)"><option value="">—</option>${THEMES.map(t=>`<option ${d.theme===t.k?'selected':''}>${t.k}</option>`).join('')}</select></td>
@@ -420,6 +471,18 @@ function viewPlan(){
   <td><div style="display:flex;gap:4px"><select onchange="planSet('${w}','seance',this.value)"><option value="">—</option>${sea.map(s=>`<option value="${s.id}" ${d.seance===s.id?'selected':''}>${esc(s.titre)}</option>`).join('')}</select>${d.seance&&S.seances.find(s=>s.id===d.seance)?`<button class="icon-btn no-print" title="Voir" onclick="viewSeanceModal('${d.seance}')">👁</button>`:''}</div></td>
   <td style="text-align:center"><input type="checkbox" ${d.off?'checked':''} onchange="planSet('${w}','off',this.checked)"></td></tr>`}).join('')}
  </tbody></table></div>`).join('')}`}
+function viewPlanRead(cat,p,groups,cycles){
+ const t=today();const planned=Object.values(p.weeks).some(w=>w.theme||w.objectif||w.seance||w.off)||cycles.length;
+ if(!planned)return`<div class="bar"><h2>Planification ${U.season}-${U.season+1}</h2></div><div class="empty">Le Bureau n’a pas encore publié la planification de la saison pour ${esc(cat)}.</div>`;
+ const isNow=w=>{const e=parseISO(w);e.setDate(e.getDate()+6);return w<=t&&t<=iso(e)};
+ return`<div class="bar"><h2>Planification ${U.season}-${U.season+1}</h2><span class="badge">Établie par le Bureau</span><div class="spacer"></div><button class="btn ghost no-print" onclick="window.print()">🖨 Imprimer</button></div>
+ <div class="grid g2" style="margin-bottom:18px"><div class="card"><h3>Cycles de la saison</h3>${cycles.length?cycles.map(c=>`<div class="cycle-card card" style="border-left-color:${c.couleur||'#999'};margin-bottom:8px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">${esc(c.titre)}</b><span class="small muted">${fd(c.debut)} → ${fd(c.fin)}</span></div>${c.theme?`<span class="badge t" style="background:${themeColor(c.theme)}">${esc(c.theme)}</span>`:''}${c.objectifs?`<div class="small pre" style="margin-top:4px">${nl(c.objectifs)}</div>`:''}</div>`).join(''):'<p class="muted small">—</p>'}</div>
+ <div class="card"><h3>Répartition des thèmes</h3>${distHTML(p)}</div></div>
+ ${groups.map(g=>`<div class="plan-month card"><h3>${g.label}</h3><table class="plan-tbl"><thead><tr><th style="width:120px">Semaine</th><th style="width:150px">Cycle</th><th style="width:180px">Thème</th><th>Objectif de la semaine</th><th style="width:230px">Séance</th></tr></thead><tbody>
+ ${g.weeks.map(w=>{const d=p.weeks[w]||{};const se=d.seance&&S.seances.find(s=>s.id===d.seance);return`<tr class="${d.off?'off':''} ${isNow(w)?'now':''}"><td>Sem. du <b>${fd(w).slice(0,5)}</b>${isNow(w)?' <span class="badge t" style="background:var(--red)">cette semaine</span>':''}</td>
+ <td>${weekCycles(p,w).map(c=>`<span class="cyc" style="background:${c.couleur||'#777'}">${esc(c.titre)}</span>`).join('')}</td>
+ <td>${d.off?'<span class="small">Pas d’entraînement</span>':d.theme?`<span class="badge t" style="background:${themeColor(d.theme)}">${esc(d.theme)}</span>`:'<span class="muted">—</span>'}</td>
+ <td>${d.off?'':esc(d.objectif||'')}</td><td>${se&&!d.off?`<a href="#" class="att" onclick="viewSeanceModal('${se.id}');return false">👁 ${esc(se.titre)}</a>`:''}</td></tr>`}).join('')}</tbody></table></div>`).join('')}`}
 function planSet(w,f,v,el){const p=planOf();p.weeks[w]=p.weeks[w]||{};p.weeks[w][f]=v;save();
  if(f==='theme'&&el)el.style.borderLeftColor=themeColor(v);
  if(f==='off')document.getElementById('wk-'+w).classList.toggle('off',v);
@@ -483,20 +546,23 @@ function setTool(i,t){editors[i].tool=t;document.querySelectorAll(`#tb-${i} butt
 
 /* ================== CRÉATION DE SÉANCE ================== */
 const newEx=(t='Situation')=>({id:uid(),titre:t,duree:10,schema:[],organisation:'',consignes:'',simplifier:'',complexifier:'',criteres:''});
-function newSeance(){draft={id:null,sector:U.sector,titre:'',date:today(),duree:60,theme:'',effectif:'',objectif:'',materiel:'',educateurs:'',bilan:'',exercices:[newEx('Échauffement'),newEx('Situation 1'),newEx('Jeu / Match à thème')]};render()}
+function goNewSeance(){if(U.sector==='Bureau'){U.bTab='seances';U.bsTab='edit'}else U.tab='seance';newSeance()}
+function setDraftCat(c,on){draft.cats=draft.cats.filter(x=>x!==c);if(on)draft.cats.push(c);draft.cats=catOrder(draft.cats)}
+async function addDraftFiles(inp){const files=[...inp.files];inp.value='';for(const f of files){try{draft.fichiers.push(await uploadFile(f))}catch(e){toast('Envoi impossible : '+e.message,true)}}render()}
+function newSeance(){draft={id:null,ctx:U.sector,cats:U.sector==='Bureau'?[]:[U.sector],fichiers:[],lien:'',titre:'',date:today(),duree:60,theme:'',effectif:'',objectif:'',materiel:'',educateurs:'',bilan:'',exercices:[newEx('Échauffement'),newEx('Situation 1'),newEx('Jeu / Match à thème')]};render()}
 function D(el){const v=el.type==='number'?Number(el.value):el.value;if(el.dataset.ex!==undefined)draft.exercices[+el.dataset.ex][el.dataset.f]=v;else{draft[el.dataset.f]=v;if(el.dataset.f==='theme')el.style.borderLeftColor=themeColor(v)}}
 function exAct(i,a){const E=draft.exercices;if(a==='up'&&i>0)[E[i-1],E[i]]=[E[i],E[i-1]];else if(a==='down'&&i<E.length-1)[E[i+1],E[i]]=[E[i],E[i+1]];else if(a==='del'){if(!confirm('Supprimer cet exercice ?'))return;E.splice(i,1)}else if(a==='dup')E.splice(i+1,0,{...clone(E[i]),id:uid(),titre:E[i].titre+' (variante)'});render()}
 function addEx(){draft.exercices.push(newEx('Situation '+(draft.exercices.length)));render();setTimeout(()=>{const l=document.querySelectorAll('.ex');l[l.length-1]?.scrollIntoView({behavior:'smooth'})},50)}
 function viewSeance(){
- if(!draft||draft.sector!==U.sector){
-  const list=S.seances.filter(s=>s.sector===U.sector).slice(0,8);
-  return`<div class="bar"><h2>Créer une séance d’entraînement</h2><div class="spacer"></div><button class="btn" onclick="newSeance()">+ Nouvelle séance</button></div>
-  <div class="card" style="margin-bottom:16px"><p style="margin-top:0">Construisez votre séance exercice par exercice : <b>schéma tactique</b> dessiné sur le terrain (attaquants, défenseurs, ballon, plots, courses, passes, zones…), <b>consignes</b>, <b>variables</b> pour simplifier ou complexifier, et <b>critères de réussite</b>.</p><p class="muted small" style="margin-bottom:0">Une fois enregistrée, la séance est rangée dans la bibliothèque selon sa catégorie de travail et peut être reliée à une semaine de la planification.</p></div>
-  <h3>Dernières séances ${U.sector}</h3>${list.length?`<div class="cards">${list.map(seanceCard).join('')}</div>`:'<div class="empty">Aucune séance pour l’instant.</div>'}`}
+ if(!draft||draft.ctx!==U.sector){
+  const inB=U.sector==='Bureau';const list=S.seances.filter(s=>inB||sCats(s).includes(U.sector)).slice(0,8);
+  return`<div class="bar"><h2>Créer une séance d’entraînement</h2><div class="spacer"></div><button class="btn ghost" onclick="importSeanceForm()">📥 Importer une séance</button><button class="btn" onclick="newSeance()">+ Nouvelle séance</button></div>
+  <div class="card" style="margin-bottom:16px"><p style="margin-top:0">Construisez votre séance exercice par exercice : <b>schéma tactique</b> dessiné sur le terrain (attaquants, défenseurs, ballon, plots, courses, passes, zones…), <b>consignes</b>, <b>variables</b> pour simplifier ou complexifier, et <b>critères de réussite</b>.</p><p class="muted small" style="margin-bottom:0">Vous choisissez à quel(s) collectif(s) l’attribuer : elle apparaît dans leur bibliothèque, rangée selon sa catégorie de travail. Une séance préparée ailleurs (PDF, Word, photo…) s’ajoute avec « 📥 Importer une séance ».</p></div>
+  <h3>Dernières séances${inB?'':' '+U.sector}</h3>${list.length?`<div class="cards">${list.map(seanceCard).join('')}</div>`:'<div class="empty">Aucune séance pour l’instant.</div>'}`}
  const d=draft;
  afterRender(()=>{document.querySelectorAll('canvas[data-schema]').forEach(c=>{const i=+c.dataset.schema;editors[i]=new SchemaEditor(c,d.exercices[i].schema)});drawThumbs()});
  const totalEx=d.exercices.reduce((a,e)=>a+(+e.duree||0),0);
- return`<div class="bar"><h2>${d.id?'Modifier la séance':'Nouvelle séance'}</h2><span class="badge">${U.sector}</span><div class="spacer"></div>
+ return`<div class="bar"><h2>${d.id?'Modifier la séance':'Nouvelle séance'}</h2><div class="spacer"></div>
  <button class="btn ghost" onclick="if(confirm('Fermer sans enregistrer les dernières modifications ?')){draft=null;render()}">Fermer</button>
  ${d.id?`<button class="btn ghost" onclick="printSeance(null,true)">🖨 Imprimer</button>`:''}<button class="btn" onclick="saveSeance()">💾 Enregistrer dans la bibliothèque</button></div>
  <div class="card"><div class="grid g3">
@@ -508,6 +574,8 @@ function viewSeance(){
   <label class="f" style="grid-column:span 2">Objectif principal<textarea data-f="objectif" oninput="D(this)" rows="2">${esc(d.objectif)}</textarea></label>
   <label class="f">Éducateurs<input type="text" data-f="educateurs" oninput="D(this)" value="${esc(d.educateurs)}"></label>
   <label class="f" style="grid-column:span 3">Matériel<input type="text" data-f="materiel" oninput="D(this)" value="${esc(d.materiel)}" placeholder="ex. : 8 ballons, 20 plots, 10 chasubles, 2 boucliers"></label>
+  <div class="f" style="grid-column:1/-1;margin-bottom:0"><b class="small">Attribuer la séance à * <span class="muted" style="font-weight:400">— un ou plusieurs collectifs</span></b>
+   <div class="dests">${SECTORS.map(c=>`<label><input type="checkbox" ${d.cats.includes(c)?'checked':''} onchange="setDraftCat('${c}',this.checked)"> ${c}</label>`).join('')}<button type="button" class="btn sm ghost" onclick="draft.cats=[...SECTORS];render()">Tous</button></div></div>
  </div></div>
  ${d.exercices.map((e,i)=>`<div class="card ex">
   <div class="ex-h"><span class="num">${i+1}</span><input type="text" class="ex-title" data-ex="${i}" data-f="titre" oninput="D(this)" value="${esc(e.titre)}"><input type="number" min="0" style="width:70px" data-ex="${i}" data-f="duree" oninput="D(this)" value="${esc(e.duree)}"> min
@@ -524,39 +592,64 @@ function viewSeance(){
    <label class="f">Critères de réussite / points clés<textarea data-ex="${i}" data-f="criteres" oninput="D(this)" rows="2">${esc(e.criteres)}</textarea></label>
   </div></div></div>`).join('')}
  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn dark" onclick="addEx()">+ Ajouter un exercice</button></div>
+ <div class="card" style="margin-top:16px"><h3>📎 Documents joints <span class="small muted" style="font-weight:400">— PDF, Word, photos, vidéo… (50 Mo max par fichier)</span></h3>
+  ${d.fichiers.length?`<div style="margin-bottom:8px">${d.fichiers.map((f,i)=>`<span class="att"><a href="#" onclick="openFile(draft.fichiers[${i}]);return false" style="color:inherit;text-decoration:none">${fileIcon({file:f})} ${esc(f.name)}</a><button class="icon-btn" title="Retirer" onclick="draft.fichiers.splice(${i},1);render()">✕</button></span>`).join('')}</div>`:''}
+  <div class="grid g2"><label class="f">Ajouter des fichiers<input type="file" multiple onchange="addDraftFiles(this)"></label><label class="f">Lien (vidéo, Drive…)<input type="url" data-f="lien" oninput="D(this)" value="${esc(d.lien)}" placeholder="https://"></label></div></div>
  <div class="card" style="margin-top:16px"><label class="f" style="margin:0">Bilan / retour au calme / remarques<textarea data-f="bilan" oninput="D(this)" rows="3">${esc(d.bilan)}</textarea></label></div>
  <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" onclick="saveSeance()">💾 Enregistrer dans la bibliothèque</button></div>`}
 function saveSeance(){
  if(!draft.titre.trim())return toast('Donnez un titre à la séance',true);
  if(!draft.theme)return toast('Choisissez une catégorie de travail',true);
- const c=clone(draft);c.updatedAt=Date.now();
+ if(!draft.cats.length)return toast('Choisissez au moins un collectif à qui attribuer la séance',true);
+ const c=clone(draft);delete c.ctx;c.sector=c.cats[0];c.updatedAt=Date.now();
  if(!c.id){c.id=uid();c.createdAt=Date.now();c.auteur=ME.nom||ME.email;S.seances.unshift(c)}else{const i=S.seances.findIndex(s=>s.id===c.id);if(i>=0)S.seances[i]=c;else S.seances.unshift(c)}
  draft.id=c.id;save();toast('Séance enregistrée dans la bibliothèque ✔');render()}
-function editSeance(id){const s=S.seances.find(x=>x.id===id);draft=clone(s);U.sector=s.sector;U.tab='seance';closeModal();render();window.scrollTo(0,0)}
-function dupSeance(id){const s=S.seances.find(x=>x.id===id);draft={...clone(s),id:null,auteur:undefined,sector:U.sector,titre:s.titre+(s.sector===U.sector?' (copie)':` (adaptée de ${s.sector})`)};U.tab='seance';closeModal();render();toast('Copie ouverte dans l’éditeur')}
+function openEditor(){if(U.sector==='Bureau'){U.bTab='seances';U.bsTab='edit'}else U.tab='seance';closeModal();render();window.scrollTo(0,0)}
+function editSeance(id){const s=S.seances.find(x=>x.id===id);draft=clone(s);draft.cats=[...sCats(s)];draft.fichiers=draft.fichiers||[];draft.lien=draft.lien||'';
+ if(U.sector!=='Bureau'&&!sCats(s).includes(U.sector))U.sector=sCats(s)[0];draft.ctx=U.sector;openEditor()}
+function dupSeance(id){const s=S.seances.find(x=>x.id===id);draft={...clone(s),id:null,auteur:undefined,createdAt:undefined,ctx:U.sector,cats:U.sector==='Bureau'?[...sCats(s)]:[U.sector],fichiers:clone(s.fichiers||[]),lien:s.lien||'',titre:s.titre+' (copie)'};openEditor();toast('Copie ouverte dans l’éditeur')}
 function delSeance(id){if(!confirm('Supprimer définitivement cette séance ?'))return;S.seances=S.seances.filter(s=>s.id!==id);if(draft&&draft.id===id)draft=null;closeModal();save();render()}
+function importSeanceForm(){const def=U.sector==='Bureau'?[]:[U.sector];
+ modal('📥 Importer une séance',`<p class="small muted" style="margin-top:0">Ajoutez une séance préparée en dehors de la plateforme (PDF, Word, photo d’une fiche, vidéo…). Elle sera rangée dans la bibliothèque des collectifs choisis.</p>
+ ${fIn('Titre de la séance','titre','','text','required')}<div class="grid g2">${fSel('Catégorie de travail','theme',[['','— choisir —'],...THEMES.map(t=>t.k)],'','required')}${fIn('Date','date',today(),'date')}</div>
+ <label class="f">Attribuer à<div class="dests">${SECTORS.map(c=>`<label><input type="checkbox" name="cats[]" value="${c}" ${def.includes(c)?'checked':''}> ${c}</label>`).join('')}</div></label>
+ <div class="grid g2">${fIn('Durée (min)','duree',60,'number','min=0')}${fIn('Lien (facultatif)','lien','','url','placeholder="https://"')}</div>
+ ${fTa('Objectif / résumé','objectif','','rows=2')}
+ <label class="f">Fichier(s) de la séance<input type="file" name="files" multiple></label>`,
+ async v=>{if(!v.cats.length){toast('Choisissez au moins un collectif',true);return false}if(!v.files.length&&!v.lien){toast('Ajoutez au moins un fichier ou un lien',true);return false}
+  const fichiers=[];for(const f of v.files)fichiers.push(await uploadFile(f));
+  const cats=catOrder(v.cats);S.seances.unshift({id:uid(),cats,sector:cats[0],titre:v.titre,theme:v.theme,date:v.date,duree:+v.duree||0,objectif:v.objectif,lien:v.lien,fichiers,importee:true,effectif:'',materiel:'',educateurs:'',bilan:'',exercices:[],auteur:ME.nom||ME.email,createdAt:Date.now(),updatedAt:Date.now()});
+  toast('Séance importée ✔')},{saveLabel:'Importer'})}
+function openSeanceFile(id,i){const s=S.seances.find(x=>x.id===id);if(s&&s.fichiers&&s.fichiers[i])openFile(s.fichiers[i])}
 
 /* ================== BIBLIOTHÈQUE ================== */
-function seanceCard(s){return`<div class="card scard"><canvas data-thumb="${s.id}" width="360" height="224"></canvas><div class="b">
- <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="badge t" style="background:${themeColor(s.theme)}">${esc(s.theme||'—')}</span><span class="badge">${s.sector}</span></div>
- <h4>${esc(s.titre)}</h4><div class="small muted">${s.exercices.length} exercice(s) · ${s.duree||'?'} min${s.date?' · '+fd(s.date):''}${s.auteur?' · par '+esc(s.auteur):''}</div>${s.objectif?`<div class="small" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(s.objectif)}</div>`:''}</div>
- <div class="acts"><button class="btn sm" onclick="viewSeanceModal('${s.id}')">Voir</button>${s.sector===U.sector?`<button class="btn sm ghost" onclick="editSeance('${s.id}')">Modifier</button>`:''}<button class="btn sm ghost" onclick="dupSeance('${s.id}')" title="Copier dans ${U.sector}">Dupliquer</button><button class="btn sm ghost" onclick="printSeance('${s.id}')">🖨</button></div></div>`}
-function drawThumbs(){document.querySelectorAll('canvas[data-thumb]').forEach(c=>{const s=S.seances.find(x=>x.id===c.dataset.thumb);if(!s)return;const ex=s.exercices.find(e=>e.schema&&e.schema.length)||s.exercices[0];drawSchema(c.getContext('2d'),c.width,c.height,ex?ex.schema:[])})}
+function seanceThumb(s){const hasSchema=s.exercices.some(e=>e.schema&&e.schema.length);const F=s.fichiers||[];
+ if(hasSchema||!F.length&&!s.lien)return`<canvas data-thumb="${s.id}" width="360" height="224"></canvas>`;
+ const img=F.findIndex(f=>(f.type||'').startsWith('image'));
+ if(img>=0)return`<div class="fthumb"><img data-sid="${s.id}" data-fi="${img}" alt="" onerror="this.parentNode.innerHTML='<span>🖼</span><small>Image</small>'"></div>`;
+ const f=F[0];return`<div class="fthumb"><span>${f?fileIcon({file:f}):'🔗'}</span><small>${esc(f?f.name:s.lien)}</small></div>`}
+function seanceCard(s){const n=(s.fichiers||[]).length;return`<div class="card scard">${seanceThumb(s)}<div class="b">
+ <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="badge t" style="background:${themeColor(s.theme)}">${esc(s.theme||'—')}</span>${sCats(s).map(c=>`<span class="badge">${c}</span>`).join('')}${s.importee?'<span class="badge">📥 importée</span>':''}</div>
+ <h4>${esc(s.titre)}</h4><div class="small muted">${s.exercices.length?s.exercices.length+' exercice(s) · ':''}${n?n+' fichier(s) · ':''}${s.duree||'?'} min${s.date?' · '+fd(s.date):''}${s.auteur?' · par '+esc(s.auteur):''}</div>${s.objectif?`<div class="small" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(s.objectif)}</div>`:''}</div>
+ <div class="acts"><button class="btn sm" onclick="viewSeanceModal('${s.id}')">Voir</button>${canEdit(s)?`<button class="btn sm ghost" onclick="editSeance('${s.id}')">Modifier</button>`:''}<button class="btn sm ghost" onclick="dupSeance('${s.id}')" title="Faire une copie">Dupliquer</button><button class="btn sm ghost" onclick="printSeance('${s.id}')">🖨</button></div></div>`}
+function drawThumbs(){document.querySelectorAll('canvas[data-thumb]').forEach(c=>{const s=S.seances.find(x=>x.id===c.dataset.thumb);if(!s)return;const ex=s.exercices.find(e=>e.schema&&e.schema.length)||s.exercices[0];drawSchema(c.getContext('2d'),c.width,c.height,ex?ex.schema:[])});
+ document.querySelectorAll('img[data-sid]').forEach(async im=>{const s=S.seances.find(x=>x.id===im.dataset.sid);const f=s&&s.fichiers&&s.fichiers[+im.dataset.fi];if(!f)return;try{im.src=await fileURL(f)}catch(e){}})}
 function viewBiblio(){
- afterRender(drawThumbs);
- const base=S.seances.filter(s=>U.libAll||s.sector===U.sector);
+ afterRender(drawThumbs);const inB=U.sector==='Bureau';
+ const base=S.seances.filter(s=>inB?(U.libCat==='all'||sCats(s).includes(U.libCat)):(U.libAll||sCats(s).includes(U.sector)));
  const q=U.libSearch.toLowerCase();
  const list=base.filter(s=>(U.libTheme==='all'||s.theme===U.libTheme)&&(!q||(s.titre+' '+s.objectif+' '+s.exercices.map(e=>e.titre+' '+e.consignes).join(' ')).toLowerCase().includes(q)));
  const cnt=k=>base.filter(s=>s.theme===k).length;
  return`<div class="bar"><h2>Bibliothèque de séances</h2><div class="spacer"></div>
   <input type="search" placeholder="🔍 Rechercher…" value="${esc(U.libSearch)}" oninput="U.libSearch=this.value;clearTimeout(window._ls);window._ls=setTimeout(()=>{render();const i=document.querySelector('input[type=search]');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)">
-  <label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" ${U.libAll?'checked':''} onchange="U.libAll=this.checked;render()"> Toutes les catégories d’âge</label>
-  <button class="btn" onclick="U.tab='seance';newSeance()">+ Nouvelle séance</button></div>
+  ${inB?`<select onchange="U.libCat=this.value;render()"><option value="all">Tous les collectifs</option>${SECTORS.map(c=>`<option ${U.libCat===c?'selected':''}>${c}</option>`).join('')}</select>`:`<label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" ${U.libAll?'checked':''} onchange="U.libAll=this.checked;render()"> Toutes les catégories d’âge</label>`}
+  <button class="btn ghost" onclick="importSeanceForm()">📥 Importer</button><button class="btn" onclick="goNewSeance()">+ Nouvelle séance</button></div>
  <div class="chips" style="margin-bottom:16px"><button class="chip ${U.libTheme==='all'?'on':''}" onclick="U.libTheme='all';render()">Toutes <small>${base.length}</small></button>
  ${THEMES.map(t=>`<button class="chip ${U.libTheme===t.k?'on':''}" onclick="U.libTheme='${t.k}';render()"><span class="dot" style="background:${t.c}"></span>${t.k} <small>${cnt(t.k)}</small></button>`).join('')}</div>
  ${list.length?(U.libTheme==='all'&&!q?THEMES.filter(t=>list.some(s=>s.theme===t.k)).map(t=>`<h3 style="display:flex;align-items:center;gap:8px;margin:18px 0 10px"><span class="dot" style="width:12px;height:12px;border-radius:50%;background:${t.c}"></span>${t.k}</h3><div class="cards">${list.filter(s=>s.theme===t.k).map(seanceCard).join('')}</div>`).join(''):`<div class="cards">${list.map(seanceCard).join('')}</div>`)
- :`<div class="empty">Aucune séance ${U.libTheme!=='all'?'dans « '+esc(U.libTheme)+' »':''} pour ${U.libAll?'l’école':U.sector}.<br><br><button class="btn" onclick="U.tab='seance';newSeance()">Créer une séance</button></div>`}`}
-function seanceHTML(s){return`<div class="sd"><h2>${esc(s.titre)}</h2><div class="meta"><span class="badge t" style="background:${themeColor(s.theme)}">${esc(s.theme)}</span><span class="badge">${s.sector}</span>${s.date?`<span class="badge">📅 ${fd(s.date)}</span>`:''}<span class="badge">⏱ ${s.duree||'?'} min</span>${s.effectif?`<span class="badge">👥 ${esc(s.effectif)}</span>`:''}</div>
+ :`<div class="empty">Aucune séance ${U.libTheme!=='all'?'dans « '+esc(U.libTheme)+' »':''} pour ${inB?(U.libCat==='all'?'l’école':U.libCat):(U.libAll?'l’école':U.sector)}.<br><br><button class="btn" onclick="goNewSeance()">Créer une séance</button> <button class="btn ghost" onclick="importSeanceForm()">📥 Importer une séance</button></div>`}`}
+function seanceHTML(s){return`<div class="sd"><h2>${esc(s.titre)}</h2><div class="meta"><span class="badge t" style="background:${themeColor(s.theme)}">${esc(s.theme)}</span>${sCats(s).map(c=>`<span class="badge">${c}</span>`).join('')}${s.date?`<span class="badge">📅 ${fd(s.date)}</span>`:''}<span class="badge">⏱ ${s.duree||'?'} min</span>${s.effectif?`<span class="badge">👥 ${esc(s.effectif)}</span>`:''}${s.auteur?`<span class="badge">✍️ ${esc(s.auteur)}</span>`:''}</div>
+ ${(s.fichiers&&s.fichiers.length)||s.lien?`<div class="blk"><b>Documents joints</b><div style="margin-top:4px">${(s.fichiers||[]).map((f,i)=>`<a href="#" class="att" onclick="openSeanceFile('${s.id}',${i});return false">${fileIcon({file:f})} ${esc(f.name)}</a>`).join('')}${s.lien?`<a class="att" href="${esc(s.lien)}" target="_blank" rel="noopener">🔗 ${esc(s.lien)}</a>`:''}</div></div>`:''}
  ${s.objectif?`<div class="blk"><b>Objectif</b><div class="pre">${nl(s.objectif)}</div></div>`:''}${s.materiel?`<div class="blk"><b>Matériel</b>${esc(s.materiel)}</div>`:''}${s.educateurs?`<div class="blk"><b>Éducateurs</b>${esc(s.educateurs)}</div>`:''}
  ${s.exercices.map((e,i)=>`<div class="ex-d"><h3>${i+1}. ${esc(e.titre)} <span class="muted small">· ${e.duree||'?'} min</span></h3>${e.schema&&e.schema.length?`<img src="${schemaImg(e.schema)}" alt="schéma">`:''}
   ${e.organisation?`<div class="blk"><b>Organisation</b><div>${nl(e.organisation)}</div></div>`:''}${e.consignes?`<div class="blk"><b>Consignes</b><div>${nl(e.consignes)}</div></div>`:''}
@@ -564,7 +657,7 @@ function seanceHTML(s){return`<div class="sd"><h2>${esc(s.titre)}</h2><div class
   ${e.criteres?`<div class="blk"><b>Critères de réussite</b><div>${nl(e.criteres)}</div></div>`:''}</div>`).join('')}
  ${s.bilan?`<div class="ex-d"><div class="blk"><b>Bilan / remarques</b><div>${nl(s.bilan)}</div></div></div>`:''}</div>`}
 function viewSeanceModal(id){const s=S.seances.find(x=>x.id===id);if(!s)return;
- modal('Fiche séance',seanceHTML(s),null,{wide:true,extra:`<button class="btn danger" onclick="delSeance('${id}')">Supprimer</button><button class="btn ghost" onclick="printSeance('${id}')">🖨 Imprimer</button><button class="btn ghost" onclick="dupSeance('${id}')">Dupliquer dans ${U.sector}</button>${s.sector===U.sector?`<button class="btn dark" onclick="editSeance('${id}')">Modifier</button>`:''}`})}
+ modal('Fiche séance',seanceHTML(s),null,{wide:true,extra:`${canEdit(s)?`<button class="btn danger" onclick="delSeance('${id}')">Supprimer</button>`:''}<button class="btn ghost" onclick="printSeance('${id}')">🖨 Imprimer</button><button class="btn ghost" onclick="dupSeance('${id}')">Dupliquer</button>${canEdit(s)?`<button class="btn dark" onclick="editSeance('${id}')">Modifier</button>`:''}`})}
 function printSeance(id,fromDraft){const s=fromDraft?draft:S.seances.find(x=>x.id===id);printHTML(seanceHTML(s))}
 
 /* ================== DOCUMENTS OFFICIELS ================== */
@@ -631,7 +724,7 @@ function authView(mode,msg){AUTH_MODE=mode;document.querySelector('.app').classL
   setup:`<h3 style="margin:18px 0 6px">Configuration requise</h3><p class="small">La plateforme n’est pas encore reliée à sa base de données. Renseignez l’adresse et la clé publique du projet Supabase dans le fichier <code>config.js</code> (voir le guide d’installation).</p>`,
   loading:`<p class="muted" style="margin-top:18px">Chargement…</p>`};
  a.innerHTML=`<div class="box">${head}${forms[mode]}<p class="msg" id="a-msg" style="color:${msg&&msg.ok?'#15803d':'#b91c1c'}">${msg?esc(msg.t||msg):''}</p></div>`;
- setTimeout(()=>a.querySelector('input')?.focus(),30)}
+ setTimeout(()=>{if(!a.contains(document.activeElement))a.querySelector('input')?.focus()},30)}
 const amsg=(t,ok)=>{const m=document.getElementById('a-msg');if(m){m.textContent=t;m.style.color=ok?'#15803d':'#b91c1c'}};
 const frErr=e=>{const m=(e&&e.message)||String(e);if(/Invalid login/i.test(m))return'E-mail ou mot de passe incorrect.';if(/Email not confirmed/i.test(m))return'Adresse e-mail non confirmée : cliquez sur le lien reçu par e-mail.';if(/already registered/i.test(m))return'Un compte existe déjà avec cette adresse.';if(/rate limit/i.test(m))return'Trop de tentatives, réessayez dans quelques minutes.';return m};
 const redirectURL=()=>location.origin+location.pathname;
@@ -669,9 +762,10 @@ async function setRole(id,role,el){const {error}=await sb.from('profiles').updat
 /* ================== BUREAU ================== */
 function viewBureau(){
  if(!isBureau())return`<section class="content"><div class="empty">Espace réservé aux membres du Bureau.</div></section>`;
- const tabs=[['formation','🎓 Formation interne'],['docs','📄 Documents officiels'],['tournoi','🏆 Tournoi Savoirin'],['users','👥 Comptes']];
+ const tabs=[['plan','📅 Planification'],['seances','📚 Séances'],['formation','🎓 Formation interne'],['docs','📄 Documents officiels'],['tournoi','🏆 Tournoi Savoirin'],['users','👥 Comptes']];
  return`<header class="page-h"><h1>Bureau<span>${SECTOR_LABEL.Bureau}</span></h1><nav class="tabs">${tabs.map(([k,l])=>`<button class="${U.bTab===k?'on':''}" onclick="U.bTab='${k}';${k==='users'?'USERS=null;':''}render()">${l}</button>`).join('')}</nav></header>
- <section class="content">${U.bTab==='tournoi'?viewTournoi():U.bTab==='docs'?viewDocs(true):U.bTab==='users'?viewUsers():viewFormAdmin()}</section>`}
+ <section class="content">${({plan:viewPlanBureau,seances:viewBureauSeances,tournoi:viewTournoi,docs:()=>viewDocs(true),users:viewUsers})[U.bTab]?.()??viewFormAdmin()}</section>`}
+function viewBureauSeances(){return`<div class="subtabs"><button class="${U.bsTab==='biblio'?'on':''}" onclick="U.bsTab='biblio';render()">📚 Bibliothèque de l’école</button><button class="${U.bsTab==='edit'?'on':''}" onclick="U.bsTab='edit';render()">✏️ Créer / modifier une séance</button></div>${U.bsTab==='edit'?viewSeance():viewBiblio()}`}
 function viewFormAdmin(){
  const st=[['calendrier','📅 Calendrier'],['cr','📝 Comptes rendus'],['supports','🎬 Supports'],['pointage','✅ Pointage des éducateurs'],['entretiens','💬 Entretiens']];
  const v={calendrier:viewCal,cr:viewCR,supports:viewSupports,pointage:viewPointage,entretiens:viewEntretiens}[U.fTab]();
@@ -686,7 +780,7 @@ function viewCal(){
   cells+=`<div class="dc ${d.getMonth()!==mo-1?'out':''} ${k===t?'today':''}" onclick="sessionForm(null,'${k}')"><span class="dn">${d.getDate()}</span>${evs.map(e=>`<span class="ev" onclick="event.stopPropagation();sessionForm('${e.id}')" title="${esc(e.titre)}">${esc(e.heure||'')} ${esc(e.titre)}</span>`).join('')}</div>`}
  const up=F.sessions.filter(s=>s.date>=t).sort((a,b)=>a.date.localeCompare(b.date));
  return`<div class="bar"><button class="btn ghost sm" onclick="calNav(-1)">◀</button><h2 style="text-transform:capitalize;min-width:180px;text-align:center">${MONTHS[mo-1]} ${y}</h2><button class="btn ghost sm" onclick="calNav(1)">▶</button><button class="btn ghost sm" onclick="U.calMonth=today().slice(0,7);render()">Aujourd’hui</button><div class="spacer"></div><button class="btn" onclick="sessionForm()">+ Programmer une formation</button></div>
- <div class="grid" style="grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr)"><div class="cal">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d=>`<div class="dh">${d}</div>`).join('')}${cells}</div>
+ <div class="cal-layout"><div class="cal">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d=>`<div class="dh">${d}</div>`).join('')}${cells}</div>
  <div class="card"><h3>À venir</h3>${up.length?up.map(s=>`<div onclick="sessionForm('${s.id}')" style="cursor:pointer">${sessionLine(s)}</div>`).join(''):'<p class="muted small">Aucune formation programmée. Cliquez sur un jour du calendrier pour en ajouter une.</p>'}</div></div>`}
 function calNav(n){let[y,m]=U.calMonth.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}U.calMonth=`${y}-${pad(m)}`;render()}
 function sessionForm(id,date){const F=S.formation;const s=id?F.sessions.find(x=>x.id===id):{date:date||today(),heure:'18:30',heureFin:'20:30',cats:['Toutes']};
